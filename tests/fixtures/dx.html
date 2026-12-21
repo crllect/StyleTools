@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>DX fixture</title>
+		<style>
+		:root {
+			--a: #ff0000;
+			--z: var(--a);
+			--b: #0000ff;
+			--c: var(--a);
+		}
+
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#list {
+			position: absolute;
+			left: 20px;
+			top: 20px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		#list li {
+			width: 120px;
+			height: 30px;
+		}
+
+		#list .hidden {
+			display: none;
+		}
+
+		.outer {
+			position: absolute;
+			left: 20px;
+			top: 160px;
+			width: 200px;
+			height: 120px;
+			background: #e5e7eb;
+		}
+
+		.middle {
+			margin: 10px;
+			height: 100px;
+			background: #d1d5db;
+		}
+
+		.inner {
+			margin: 10px;
+			height: 80px;
+			background: #9ca3af;
+		}
+
+		.cover {
+			position: absolute;
+			left: 60px;
+			top: 200px;
+			width: 60px;
+			height: 40px;
+			background: rgb(37 99 235 / 0.4);
+		}
+
+		#rotated {
+			position: absolute;
+			left: 350px;
+			top: 200px;
+			width: 100px;
+			height: 50px;
+			background: #16a34a;
+			transform: rotate(45deg);
+		}
+
+		#mover {
+			position: absolute;
+			left: 20px;
+			top: 320px;
+			width: 30px;
+			height: 30px;
+			background: #f59e0b;
+		}
+
+		svg {
+			position: absolute;
+			left: 520px;
+			top: 20px;
+		}
+		</style>
+	</head>
+	<body>
+		<ul id="list">
+			<li id="first">First</li>
+			<li class="hidden">Hidden</li>
+			<li id="last">Last</li>
+		</ul>
+		<div class="outer"><div class="middle"><div class="inner"></div></div></div>
+		<div class="cover"></div>
+		<div id="rotated"></div>
+		<div id="mover"></div>
+		<svg id="drawing" width="200" height="120" viewBox="0 0 200 120">
+			<circle r="10" fill="#e11d48">
+				<animateMotion dur="2s" repeatCount="indefinite" path="M10 60 L190 60">
+				</animateMotion>
+			</circle>
+		</svg>
+		<script src="dx.js"></script>
+	</body>
+</html>

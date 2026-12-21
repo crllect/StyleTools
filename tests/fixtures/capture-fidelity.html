@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture fidelity</title>
+		<style>
+		@font-face {
+			font-family: "Fixture Sans";
+			src: url("assets/fixture-sans.woff2") format("woff2");
+			font-weight: 400;
+		}
+		@font-face {
+			font-family: "Fixture Sans";
+			src: url("assets/fixture-sans-bold.woff2") format("woff2");
+			font-weight: 700;
+		}
+		@font-face {
+			font-family: "Fixture Sans";
+			src: url("assets/fixture-sans-cyrillic.woff2") format("woff2");
+			font-weight: 400;
+			unicode-range: U+0400-04FF;
+		}
+		:root {
+			--unrelated: 16px;
+			--scrollbar: transparent;
+			--brand: #3366ff;
+			--spacing: 4px;
+			--star-ink: #111111;
+		}
+		*,
+		::before,
+		::after {
+			box-sizing: border-box;
+			border: 0 solid;
+		}
+		body {
+			margin: 0;
+			padding: 40px;
+			font: 16px/1.5 system-ui, sans-serif;
+		}
+		.chip {
+			display: inline-flex;
+			align-items: center;
+			gap: calc(var(--spacing) * 2);
+			padding: 8px 12px;
+			color: #ffffff;
+			background: var(--brand);
+			border-radius: 6px;
+		}
+		.chip svg {
+			display: block;
+			width: 16px;
+			height: 16px;
+		}
+		.stage {
+			display: flex;
+			width: 320px;
+			margin-top: 24px;
+			padding: 24px;
+			background: linear-gradient(90deg, #0f172a, #7c3aed);
+		}
+		.ghost {
+			padding: 8px 14px;
+			color: #ffffff;
+			background: rgb(255 255 255 / 0.12);
+			border: 1px solid rgb(255 255 255 / 0.4);
+			border-radius: 999px;
+			font: 14px system-ui, sans-serif;
+		}
+		.badge {
+			display: inline-flex;
+			margin-top: 24px;
+			padding: 6px 10px 6px 30px;
+			font: 400 14px "Fixture Sans", system-ui, sans-serif;
+			background: #ffffff url("assets/tile.png") 8px center / 16px 16px no-repeat;
+			border: 1px solid #cccccc;
+			border-radius: 6px;
+		}
+		iframe {
+			display: block;
+			width: 400px;
+			height: 160px;
+			margin-top: 40px;
+		}
+		</style>
+	</head>
+	<body>
+		<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+			<defs>
+				<linearGradient id="sprite-fill" x1="0" x2="1">
+					<stop offset="0" stop-color="#ffffff" />
+					<stop offset="1" stop-color="#ffd166" />
+				</linearGradient>
+				<symbol id="sprite-dot" viewBox="0 0 16 16">
+					<circle cx="8" cy="8" r="2" fill="#000000" />
+				</symbol>
+				<symbol id="sprite-star" viewBox="0 0 16 16">
+					<path d="M8 1 10 6h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z" fill="url(#sprite-fill)" />
+					<use href="#sprite-dot" />
+				</symbol>
+			</defs>
+		</svg>
+		<button class="chip" id="chip">
+			<svg viewBox="0 0 16 16" aria-hidden="true">
+				<circle cx="8" cy="8" r="6" fill="currentColor" />
+			</svg>
+			<span>Chip</span>
+		</button>
+		<button class="chip" id="sprite">
+			<svg aria-hidden="true">
+				<use href="#sprite-star" />
+				<rect x="6" y="6" width="4" height="4" fill="var(--star-ink)" />
+			</svg>
+			<span>Star</span>
+		</button>
+		<div class="stage">
+			<button class="ghost" id="ghost">Ghost</button>
+		</div>
+		<span class="badge" id="badge">Badge</span>
+		<iframe
+			id="frame"
+			title="Inner"
+			srcdoc="<!DOCTYPE html><html lang=en><style>body{margin:0;padding:30px}.inner{padding:10px 20px;color:#fff;background:#e11d48;border:0;border-radius:8px;font:16px system-ui}</style><button class=inner id=inner>Inner</button></html>"
+		></iframe>
+	</body>
+</html>

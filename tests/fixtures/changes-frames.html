@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frame changes fixture</title>
+		<style>
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#top-button {
+			position: absolute;
+			left: 20px;
+			top: 20px;
+		}
+
+		#changes-frame {
+			position: absolute;
+			left: 300px;
+			top: 20px;
+			width: 400px;
+			height: 300px;
+			border: 4px solid #333333;
+		}
+		</style>
+	</head>
+	<body>
+		<button id="top-button">Top</button>
+		<script>
+		const frame = document.createElement( "iframe" );
+		frame.id = "changes-frame";
+		frame.src = `${location.origin.replace( "localhost", "127.0.0.1" )}/changes-frame.html`;
+		document.body.append( frame );
+		</script>
+	</body>
+</html>

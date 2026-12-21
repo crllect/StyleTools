@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Scrolling frame</title>
+		<style>
+		body {
+			margin: 0;
+			height: 2000px;
+			font: 16px sans-serif;
+		}
+
+		#target {
+			position: absolute;
+			left: 50px;
+			top: 60px;
+			width: 120px;
+			height: 40px;
+		}
+
+		#scroller {
+			position: absolute;
+			left: 200px;
+			top: 20px;
+			width: 150px;
+			height: 100px;
+			overflow: auto;
+		}
+
+		#scroller-content {
+			position: relative;
+			height: 400px;
+		}
+
+		#inner-target {
+			position: absolute;
+			left: 10px;
+			top: 30px;
+			width: 80px;
+			height: 30px;
+			background: #99ccff;
+		}
+
+		#rotated {
+			position: absolute;
+			left: 50px;
+			top: 120px;
+			width: 80px;
+			height: 30px;
+			background: #ffcc99;
+			rotate: 30deg;
+		}
+
+		#nested {
+			position: absolute;
+			left: 20px;
+			top: 200px;
+			width: 300px;
+			height: 200px;
+			border: 0;
+		}
+		</style>
+	</head>
+	<body>
+		<button id="target">Target</button>
+		<div id="scroller">
+			<div id="scroller-content">
+				<div id="inner-target"></div>
+			</div>
+		</div>
+		<div id="rotated"></div>
+		<iframe
+			id="nested"
+			title="Nested"
+			srcdoc="<!DOCTYPE html><html lang=en><style>body{margin:0;height:1000px}#deep{position:absolute;left:30px;top:40px;width:100px;height:30px;background:#ccffcc}</style><div id=deep></div></html>"
+		></iframe>
+	</body>
+</html>

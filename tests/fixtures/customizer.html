@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Customizer fixture</title>
+		<style>
+		:root {
+			--surface: #1b1b1f;
+			--text: #dfdfd6;
+			--muted: #98989f;
+			--brand: #f56565;
+			--track: #65758529;
+			--switch-border: #3c3f44;
+			color-scheme: dark;
+		}
+
+		body {
+			margin: 0;
+			padding: 48px;
+			background: #111114;
+			color: var(--text);
+			font: 16px/24px system-ui, sans-serif;
+		}
+
+		button,
+		input {
+			font: inherit;
+			color: inherit;
+		}
+
+		.card {
+			box-sizing: border-box;
+			display: flex;
+			flex-direction: column;
+			width: 216px;
+			padding: 12px 24px 24px;
+			border: 1px solid #2e2e32;
+			border-radius: 12px;
+			background: var(--surface);
+		}
+
+		.card *,
+		.card *::before,
+		.card *::after {
+			box-sizing: border-box;
+		}
+
+		.card-header,
+		.input-label {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.card-header {
+			margin-bottom: 12px;
+		}
+
+		.card-title {
+			margin: 0;
+			font-size: 16px;
+			line-height: 32px;
+		}
+
+		.reset-button {
+			display: flex;
+			padding: 0;
+			border: 1px solid transparent;
+			border-radius: 6px;
+			background: transparent;
+			cursor: pointer;
+			transition: opacity 0.25s ease-in-out;
+		}
+
+		.reset-button:disabled {
+			opacity: 0.5;
+			cursor: default;
+			pointer-events: none;
+		}
+
+		.input-field {
+			margin-bottom: 16px;
+		}
+
+		.input-label {
+			margin-bottom: 8px;
+			font-size: 13px;
+		}
+
+		.label {
+			font-weight: 600;
+			line-height: 20px;
+		}
+
+		.value {
+			color: var(--muted);
+		}
+
+		.color-picker {
+			display: flex;
+			align-items: center;
+			gap: 2px;
+			height: 32px;
+			padding: 3px 8px 3px 3px;
+			border-radius: 8px;
+			background: #161618;
+			font-size: 13px;
+		}
+
+		.swatch {
+			flex-shrink: 0;
+			width: 24px;
+			height: 24px;
+			padding: 0;
+			border: 0;
+			border-radius: 4px;
+			background: var(--text);
+		}
+
+		.color-text {
+			width: 120px;
+			padding: 0 0 0 8px;
+			border: 0;
+			background: transparent;
+			font-family: ui-monospace, monospace;
+			letter-spacing: 1px;
+		}
+
+		.color-text::placeholder {
+			color: #6a6a71;
+		}
+
+		.slider {
+			position: relative;
+			height: 20px;
+		}
+
+		.slider input {
+			appearance: none;
+			position: relative;
+			left: -10px;
+			z-index: 2;
+			width: calc(100% + 20px);
+			height: 20px;
+			margin: 0;
+			background: transparent;
+		}
+
+		.slider input::-webkit-slider-thumb {
+			appearance: none;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: #fff;
+		}
+
+		.bar {
+			position: absolute;
+			top: 8px;
+			left: 0;
+			right: 0;
+			height: 4px;
+		}
+
+		.bar::before,
+		.bar::after {
+			content: "";
+			position: absolute;
+			top: 0;
+			height: 4px;
+		}
+
+		.bar::before {
+			left: 0;
+			width: var(--fill);
+			border-radius: 4px 0 0 4px;
+			background: var(--brand);
+		}
+
+		.bar::after {
+			left: var(--fill);
+			width: calc(100% - var(--fill));
+			border-radius: 0 4px 4px 0;
+			background: var(--track);
+		}
+
+		.switch {
+			display: inline-flex;
+			width: 40px;
+			height: 22px;
+			padding: 0;
+			border: 1px solid var(--switch-border);
+			border-radius: 11px;
+			background: var(--track);
+			cursor: pointer;
+		}
+
+		.thumb {
+			width: 16px;
+			height: 16px;
+			margin: 2px;
+			border-radius: 50%;
+			background: #fff;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="card" id="card">
+			<div class="card-header">
+				<h2 class="card-title">Customizer</h2>
+				<button class="reset-button" aria-label="Reset style" disabled>
+					<svg
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+						<path d="M21 3v5h-5"></path>
+					</svg>
+				</button>
+			</div>
+			<div class="input-field">
+				<div class="input-label">
+					<label class="label" for="color">Color</label>
+				</div>
+				<div class="color-picker">
+					<button class="swatch" type="button" aria-label="Open color picker"></button>
+					<input class="color-text" id="color" type="text" placeholder="[default]">
+				</div>
+			</div>
+			<div class="input-field">
+				<div class="input-label">
+					<label class="label" for="stroke">Stroke width</label>
+					<span class="value">2px</span>
+				</div>
+				<div class="slider">
+					<input id="stroke" type="range" min="0.5" max="3" step="0.25" value="2">
+					<div class="bar" style="--fill: 60%"></div>
+				</div>
+			</div>
+			<div class="input-field">
+				<div class="input-label">
+					<label class="label" for="size">Size</label>
+					<span class="value">24px</span>
+				</div>
+				<div class="slider">
+					<input id="size" type="range" min="16" max="256" step="4" value="24">
+					<div class="bar" style="--fill: 3.3%"></div>
+				</div>
+			</div>
+			<div>
+				<div class="input-label">
+					<span class="label">Non-scaling stroke</span>
+				</div>
+				<button class="switch" role="switch" type="button" aria-checked="false">
+					<span class="thumb"></span>
+				</button>
+			</div>
+		</div>
+	</body>
+</html>

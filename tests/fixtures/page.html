@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>StyleTools fixture</title>
+		<link rel="stylesheet" href="page.css">
+		<script>
+		const otherOrigin = location.origin.replace( "localhost", "127.0.0.1" );
+		for ( const path of [ "/remote.css?cors", "/blocked.css" ] ) {
+			const link = document.createElement( "link" );
+			link.rel = "stylesheet";
+			link.href = otherOrigin + path;
+			document.head.append( link );
+		}
+		</script>
+	</head>
+	<body>
+		<header class="hero">
+			<h1 class="heading">Fixture</h1>
+			<a class="cta" href="/next.html">Call to action</a>
+		</header>
+		<div id="box" class="card">Box</div>
+		<button id="counter" onclick="window.clicks = ( window.clicks ?? 0 ) + 1">
+			Count clicks
+		</button>
+		<ul class="menu">
+			<li class="menuItem">First</li>
+			<li class="menuItem">Second</li>
+			<li class="menuItem">Third</li>
+		</ul>
+		<div class="stack">
+			<span class="stackChild">Trapped</span>
+			<span class="unpositioned">Static</span>
+		</div>
+		<div class="tooWide"></div>
+		<div class="spinner"></div>
+		<div id="pulse"></div>
+		<svg class="sprite" width="0" height="0">
+			<symbol id="star" viewBox="0 0 24 24">
+				<path
+					class="starShape"
+					d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"
+				/>
+			</symbol>
+		</svg>
+		<svg class="icon" width="32" height="32"><use href="#star" /></svg>
+		<svg class="badge" viewBox="0 0 20 20" width="20" height="20">
+			<circle cx="10" cy="10" r="8" />
+		</svg>
+		<audio id="sound"></audio>
+		<script src="library.js?delay=300"></script>
+		<div id="slider"></div>
+		<script>
+		window.frameCount = 0;
+		const countFrames = () => {
+			window.frameCount++;
+			requestAnimationFrame( countFrames );
+		};
+		requestAnimationFrame( countFrames );
+		document.getElementById( "pulse" ).animate( [ { opacity: 1 }, { opacity: 0.2 } ], {
+			id: "pulse",
+			duration: 1500,
+			iterations: Infinity,
+			direction: "alternate",
+			easing: "cubic-bezier(0.68, -0.55, 0.27, 1.55)"
+		} );
+		</script>
+		<fancy-card></fancy-card>
+		<script>
+		customElements.define(
+			"fancy-card",
+			class extends HTMLElement {
+				constructor () {
+					super();
+					const root = this.attachShadow( { mode: "closed" } );
+					window.cardRootModes = [ ...( window.cardRootModes ?? [] ), root.mode ];
+					const style = document.createElement( "style" );
+					style.textContent =
+						":host { --card-accent: #aa00ff; position: absolute; left: 300px; top: 150px; }"
+						+ " .inner { padding: 8px 16px; color: var(--card-accent); border: 2px solid var(--card-accent); }";
+					const inner = document.createElement( "div" );
+					inner.className = "inner";
+					inner.textContent = "Shadow content";
+					root.append( style, inner );
+				}
+			}
+		);
+		</script>
+	</body>
+</html>

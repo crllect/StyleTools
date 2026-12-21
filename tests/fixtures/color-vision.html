@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Color vision</title>
+		<style>
+		body {
+			margin: 0;
+			background: #ffffff;
+		}
+		.block {
+			position: absolute;
+			width: 120px;
+			height: 120px;
+		}
+		#red {
+			top: 40px;
+			left: 40px;
+			background: #ff0000;
+		}
+		#frame {
+			position: absolute;
+			top: 40px;
+			left: 240px;
+			width: 160px;
+			height: 160px;
+			border: 0;
+		}
+		dialog {
+			position: fixed;
+			inset: 300px auto auto 440px;
+			margin: 0;
+			padding: 20px;
+			border: 0;
+			background: #ffffff;
+		}
+		dialog::backdrop {
+			background: transparent;
+		}
+		#blue {
+			position: static;
+			background: #0000ff;
+		}
+		</style>
+	</head>
+	<body>
+		<div id="red" class="block"></div>
+		<iframe
+			id="frame"
+			title="Green"
+			srcdoc="<body style='margin: 0; background: #ffffff'><div id='green' style='margin: 20px; width: 120px; height: 120px; background: #00ff00'></div></body>"
+		></iframe>
+		<dialog id="dialog"><div id="blue" class="block"></div></dialog>
+	</body>
+</html>

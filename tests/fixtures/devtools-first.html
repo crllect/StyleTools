@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>DevTools-first fixture</title>
+		<style>
+		:root {
+			--brand: #2563eb;
+			--accent: var(--brand);
+		}
+
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		.card {
+			position: absolute;
+			left: 40px;
+			top: 40px;
+			display: flex;
+			gap: 12px;
+			padding: 16px;
+			background: #f3f4f6;
+		}
+
+		.badge {
+			width: 80px;
+			height: 40px;
+			color: #ffffff;
+			background: var(--accent);
+			animation: pulse 2s linear infinite;
+		}
+
+		.label {
+			width: 120px;
+			height: 40px;
+		}
+
+		@keyframes pulse {
+			to {
+				opacity: 0.4;
+			}
+		}
+		</style>
+	</head>
+	<body>
+		<div class="card">
+			<div class="badge">New</div>
+			<div class="label">Label</div>
+		</div>
+	</body>
+</html>

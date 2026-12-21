@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Open Props fixture</title>
+		<style>
+		:where(html) {
+			--size-2: 0.5rem;
+			--size-3: 1rem;
+			--size-5: 1.5rem;
+			--font-size-1: 1rem;
+			--font-size-3: 1.5rem;
+			--radius-2: 5px;
+			--radius-round: 1e5px;
+			--ease-3: cubic-bezier(0.25, 0, 0.3, 1);
+			--shadow-color: 220 3% 15%;
+			--shadow-strength: 1%;
+			--shadow-2: 0 3px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%));
+			--gray-0: #f8f9fa;
+			--gray-9: #212529;
+			--indigo-0: #edf2ff;
+			--indigo-7: #4263eb;
+			--layer-1: 1;
+			--shadow-color-\@media\:dark: 220 40% 2%;
+		}
+		body {
+			margin: 0;
+			padding: var(--size-5);
+			background: var(--gray-0);
+			color: var(--gray-9);
+			font-family: sans-serif;
+		}
+		.card {
+			padding: var(--size-3);
+			border-radius: var(--radius-2);
+			box-shadow: var(--shadow-2);
+		}
+		.title {
+			font-size: var(--font-size-3);
+		}
+		.button {
+			padding: var(--size-2) var(--size-3);
+			background: var(--indigo-7);
+			color: var(--indigo-0);
+			border-radius: var(--radius-round);
+			transition: background 0.2s var(--ease-3);
+		}
+		</style>
+	</head>
+	<body>
+		<div id="card" class="card">
+			<h1 class="title">Open Props</h1>
+			<button id="primary" class="button">Continue</button>
+			<button id="secondary" class="button">Cancel</button>
+		</div>
+	</body>
+</html>

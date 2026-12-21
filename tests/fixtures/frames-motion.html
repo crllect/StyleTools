@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frames with motion</title>
+		<style>
+		body {
+			margin: 0;
+		}
+
+		#top-slider {
+			position: absolute;
+			left: 20px;
+			top: 300px;
+			width: 60px;
+			height: 30px;
+			background: #ffcc99;
+			animation: topSlide 2s linear infinite;
+		}
+
+		iframe {
+			position: absolute;
+			left: 20px;
+			top: 20px;
+			width: 400px;
+			height: 200px;
+			border: 0;
+		}
+
+		@keyframes topSlide {
+			from {
+				translate: 0;
+			}
+
+			to {
+				translate: 200px;
+			}
+		}
+		</style>
+	</head>
+	<body>
+		<div id="top-slider"></div>
+		<script src="motion-clock.js"></script>
+		<script src="frames-motion.js"></script>
+	</body>
+</html>

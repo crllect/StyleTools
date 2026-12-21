@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Cross-origin frame</title>
+		<style>
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#cross-button {
+			position: absolute;
+			left: 40px;
+			top: 40px;
+			width: 120px;
+			height: 40px;
+		}
+
+		iframe {
+			position: absolute;
+			left: 40px;
+			top: 150px;
+			width: 300px;
+			height: 200px;
+			border: 0;
+		}
+		</style>
+		<script src="frames-record.js"></script>
+	</head>
+	<body>
+		<button id="cross-button">Cross</button>
+		<script src="frames-nested.js"></script>
+	</body>
+</html>

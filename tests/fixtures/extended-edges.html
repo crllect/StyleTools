@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Extended edges fixture</title>
+		<style>
+		body {
+			margin: 0;
+			height: 800px;
+			background: #ffffff;
+		}
+
+		.dot {
+			position: absolute;
+			top: 400px;
+			width: 8px;
+			height: 8px;
+			background: #1f2937;
+		}
+
+		#hidden {
+			left: 811px;
+			top: 600px;
+			visibility: hidden;
+		}
+
+		#covered {
+			left: 975px;
+			top: 600px;
+		}
+
+		#cover {
+			position: absolute;
+			left: 940px;
+			top: 560px;
+			width: 100px;
+			height: 100px;
+			background: #e5e7eb;
+		}
+		</style>
+	</head>
+	<body>
+		<div id="dots"></div>
+		<div id="hidden" class="dot"></div>
+		<div id="covered" class="dot"></div>
+		<div id="cover"></div>
+		<script>
+		const dots = document.getElementById( "dots" );
+		for ( let index = 0; index < 32; index++ ) {
+			const dot = document.createElement( "div" );
+			dot.className = "dot";
+			dot.style.left = `${100 + index * 33}px`;
+			dots.append( dot );
+		}
+		</script>
+	</body>
+</html>

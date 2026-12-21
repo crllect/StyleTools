@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="version" content="shot-1">
+		<title>Full page shot fixture</title>
+		<style>
+		html,
+		body {
+			margin: 0;
+		}
+
+		header {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			height: 60px;
+			background: #ff00ff;
+		}
+
+		section {
+			height: 800px;
+		}
+
+		.band-0 {
+			background: #c0392b;
+		}
+
+		.band-1 {
+			background: #27ae60;
+		}
+
+		.band-2 {
+			background: #2980b9;
+		}
+
+		.second .band-2 {
+			background: #e67e22;
+		}
+
+		.band-3 {
+			background: #f1c40f;
+		}
+
+		.band-4 {
+			background: #8e44ad;
+		}
+
+		.sticky {
+			position: sticky;
+			top: 60px;
+			height: 40px;
+			background: #00ffff;
+		}
+		</style>
+		<script>
+		if ( new URLSearchParams( location.search ).get( "build" ) === "2" ) {
+			document.documentElement.classList.add( "second" );
+			document.querySelector( "meta[name='version']" ).content = "shot-2";
+		}
+		</script>
+	</head>
+	<body>
+		<header></header>
+		<section class="band-0"></section>
+		<section class="band-1"><div class="sticky"></div></section>
+		<section class="band-2"></section>
+		<section class="band-3"></section>
+		<section class="band-4"></section>
+	</body>
+</html>

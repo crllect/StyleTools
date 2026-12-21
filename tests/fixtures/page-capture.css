@@ -1,0 +1,50 @@
+@import url("imported.css") layer(base);
+
+@font-face {
+	font-family: "Fixture Sans";
+	src: url("assets/fixture-sans.woff2") format("woff2");
+}
+
+body {
+	margin: 0;
+	font: 16px "Fixture Sans", sans-serif;
+	color: #1b1f2a;
+	background: #f4f1ea;
+}
+
+.hero {
+	padding: 32px;
+	background: #20304f url("assets/tile.png") repeat;
+	color: #ffffff;
+}
+
+.cards {
+	display: flex;
+	gap: 16px;
+	padding: 24px;
+}
+
+.card {
+	width: 160px;
+	padding: 16px;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+
+fancy-badge:not(:defined) {
+	visibility: hidden;
+}
+
+.spinner {
+	width: 40px;
+	height: 40px;
+	border: 4px solid #c33;
+	animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

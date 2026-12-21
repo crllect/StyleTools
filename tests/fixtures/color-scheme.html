@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Color scheme</title>
+		<style>
+		:root {
+			color-scheme: light dark;
+		}
+		#box {
+			width: 120px;
+			height: 120px;
+			background: rgb(255, 255, 255);
+		}
+		@media (prefers-color-scheme: dark) {
+			#box {
+				background: rgb(0, 0, 0);
+			}
+		}
+		</style>
+		<script>
+		const remote = document.createElement( "link" );
+		remote.rel = "stylesheet";
+		remote.href = `${location.origin.replace( "localhost", "127.0.0.1" )}/scheme-remote.css`;
+		document.currentScript.after( remote );
+		</script>
+		<style>
+		#remote {
+			background: rgb(9, 9, 9);
+		}
+		</style>
+	</head>
+	<body>
+		<div id="box"></div>
+		<p id="reading">unknown</p>
+		<p id="remote">remote</p>
+		<p id="inserted">inserted</p>
+		<p id="adopted">adopted</p>
+		<p id="prefilled">prefilled</p>
+		<p id="replaced">replaced</p>
+		<div id="shadow-host"></div>
+		<script>
+		const list = matchMedia( "(prefers-color-scheme: dark)" );
+		window.changes = 0;
+		const show = () => {
+			document.getElementById( "reading" ).textContent = list.matches ? "dark" : "light";
+		};
+		list.addEventListener( "change", () => {
+			window.changes++;
+			show();
+		} );
+		show();
+		document.getElementById( "shadow-host" ).attachShadow( { mode: "open" } ).innerHTML =
+			`<p id="in-shadow">in shadow</p><div id="nested-host"></div>`;
+		</script>
+	</body>
+</html>

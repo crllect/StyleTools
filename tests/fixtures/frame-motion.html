@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frame with motion</title>
+		<style>
+		body {
+			margin: 0;
+		}
+
+		#slider {
+			position: absolute;
+			left: 20px;
+			top: 20px;
+			width: 60px;
+			height: 30px;
+			background: #99ccff;
+			animation: frameSlide 2s linear infinite;
+		}
+
+		@keyframes frameSlide {
+			from {
+				translate: 0;
+			}
+
+			to {
+				translate: 200px;
+			}
+		}
+		</style>
+	</head>
+	<body>
+		<div id="slider"></div>
+		<script src="motion-clock.js"></script>
+	</body>
+</html>

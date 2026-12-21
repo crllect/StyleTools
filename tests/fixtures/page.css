@@ -1,0 +1,208 @@
+@import url("imported.css") layer(base);
+
+:root {
+	--brand: #3366ff;
+	--space: 8px;
+	--radius: 6px;
+	--heading-font: Georgia, serif;
+}
+
+@font-face {
+	font-family: "Fixture Sans";
+	src: url("fonts/fixture.woff2") format("woff2");
+}
+
+body {
+	margin: 0;
+	min-height: 3000px;
+	font: 16px/1.5 "Fixture Sans", Helvetica, Arial, sans-serif;
+	color: #222222;
+	background: #ffffff;
+}
+
+.hero {
+	padding: calc(var(--space) * 2);
+	background: #f2f4f8;
+}
+
+.heading {
+	margin: 0;
+	font-family: var(--heading-font);
+	font-size: 32px;
+}
+
+.cta {
+	display: inline-block;
+	padding: var(--space) calc(var(--space) * 2);
+	color: #ffffff;
+	background: var(--brand);
+	border-radius: var(--radius);
+	text-decoration: none;
+	transition: background-color 0.3s ease-in-out;
+}
+
+.cta:hover {
+	background: #1a3fb3;
+}
+
+#box {
+	position: absolute;
+	left: 100px;
+	top: 300px;
+	width: 200px;
+	height: 120px;
+	margin: 20px;
+	padding: 10px;
+	border: 5px solid #222222;
+	font-size: 20px;
+	background: #ffe9a8;
+}
+
+#counter {
+	position: absolute;
+	left: 500px;
+	top: 300px;
+}
+
+.menu {
+	position: absolute;
+	left: 500px;
+	top: 400px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.menuItem {
+	padding: 4px 12px;
+}
+
+.spinner {
+	position: absolute;
+	left: 700px;
+	top: 300px;
+	width: 40px;
+	height: 40px;
+	border: 4px solid #cccccc;
+	border-top-color: var(--brand);
+	border-radius: 50%;
+	animation: spin 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+#pulse {
+	position: absolute;
+	left: 800px;
+	top: 300px;
+	width: 40px;
+	height: 40px;
+	background: var(--brand);
+}
+
+@media (min-width: 600px) {
+	:root {
+		--space: 8px;
+		--wide-only: 24px;
+	}
+
+	.hero {
+		padding: calc(var(--space) * 2);
+	}
+}
+
+@layer components {
+	.card {
+		--card-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+
+		box-shadow: var(--card-shadow);
+
+		&:hover {
+			--card-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+		}
+	}
+}
+
+#slider {
+	position: absolute;
+	left: 900px;
+	top: 300px;
+	width: 40px;
+	height: 40px;
+	background: #22aa66;
+	animation: slide 4s ease-in-out infinite alternate;
+}
+
+@keyframes slide {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(200px);
+	}
+}
+
+.hero .cta {
+	letter-spacing: 0.5px;
+}
+
+.cta::after {
+	content: " →";
+}
+
+.sprite {
+	position: absolute;
+}
+
+.icon {
+	position: absolute;
+	left: 700px;
+	top: 400px;
+	color: #cc3300;
+	fill: currentColor;
+}
+
+.badge {
+	position: absolute;
+	left: 760px;
+	top: 400px;
+}
+
+.badge circle {
+	fill: none;
+	stroke: var(--brand);
+	stroke-width: 2px;
+}
+
+.stack {
+	position: absolute;
+	left: 500px;
+	top: 560px;
+	width: 120px;
+	height: 60px;
+	opacity: 0.9;
+	background: #ddeeff;
+}
+
+.stackChild {
+	position: relative;
+	z-index: 999;
+}
+
+.unpositioned {
+	z-index: 5;
+}
+
+.tooWide {
+	position: absolute;
+	left: 1000px;
+	top: 700px;
+	width: 400px;
+	height: 20px;
+	background: #ffdddd;
+}

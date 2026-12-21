@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture lifetimes fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 48px;
+			font: 16px/1.4 system-ui, sans-serif;
+			background: #f4f4f6;
+		}
+
+		.list {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			width: 240px;
+			margin: 0;
+			padding: 12px;
+			list-style: none;
+			border-radius: 10px;
+			background: #dde3f4;
+		}
+
+		.list li {
+			padding: 8px 12px;
+			border-radius: 6px;
+			background: #ffffff;
+		}
+
+		.list li.added {
+			background: #ffd88a;
+		}
+
+		.drawer {
+			width: 240px;
+			margin-top: 160px;
+			padding: 12px;
+			overflow: hidden;
+			max-height: 24px;
+			border-radius: 10px;
+			background: #dde3f4;
+			transition: max-height 300ms linear;
+		}
+
+		.drawer.open {
+			max-height: 120px;
+		}
+
+		.drawer .extra {
+			display: none;
+			height: 60px;
+		}
+
+		.drawer.open .extra {
+			display: block;
+		}
+		</style>
+	</head>
+	<body>
+		<ul class="list">
+			<li>One</li>
+			<li>Two</li>
+		</ul>
+		<div class="drawer">
+			<p style="margin: 0">Drawer</p>
+			<div class="extra">More</div>
+		</div>
+		<script>
+		const list = document.querySelector( ".list" );
+		const addAt = 300;
+		const removeAt = 900;
+		const cycleMs = 1200;
+		const start = performance.now();
+		window.cyclePhase = () => ( performance.now() - start ) % cycleMs;
+		const tick = () => {
+			const phase = window.cyclePhase();
+			const added = list.querySelector( ".added" );
+			const wantsAdded = phase >= addAt && phase < removeAt;
+			if ( wantsAdded && !added ) {
+				const item = document.createElement( "li" );
+				item.className = "added";
+				item.textContent = "Three";
+				list.append( item );
+			}
+			if ( !wantsAdded && added ) added.remove();
+			document.querySelector( ".drawer" ).classList.toggle( "open", wantsAdded );
+			requestAnimationFrame( tick );
+		};
+		requestAnimationFrame( tick );
+		</script>
+	</body>
+</html>

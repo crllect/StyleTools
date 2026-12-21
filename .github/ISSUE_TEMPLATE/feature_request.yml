@@ -1,0 +1,38 @@
+name: Feature request
+description: Describe a problem or limitation StyleTools could address
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing issues first. Start with the problem; you don't need to design the implementation. Issues are public, so leave out private or sensitive information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or limitation
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed functionality
+      description: What should StyleTools let you do? A rough idea is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow or use case
+      description: When would you use this, and how often?
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Why existing tools fall short
+      description: Optional. What StyleTools or browser DevTools already offer, and why it isn't enough.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Alternatives, examples or implementation ideas
+      description: Optional.

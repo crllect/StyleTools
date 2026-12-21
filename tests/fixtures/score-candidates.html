@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Scoreboard candidates fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 40px;
+			font: 14px/1.4 system-ui, sans-serif;
+			background: #ffffff;
+		}
+
+		.spot {
+			position: relative;
+			width: 300px;
+			height: 120px;
+			margin-bottom: 40px;
+		}
+
+		.spot button,
+		late-panel {
+			display: block;
+		}
+
+		button {
+			width: 200px;
+			height: 48px;
+			border: 0;
+			border-radius: 8px;
+			background: #3366ff;
+			color: #ffffff;
+			font: inherit;
+		}
+
+		.veil {
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
+
+		.badge,
+		.blocker {
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: 1;
+			height: 48px;
+			background: #ff3366;
+		}
+
+		.badge {
+			width: 120px;
+		}
+
+		.blocker {
+			width: 200px;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="spot">
+			<button id="veiled" type="button">Under a veil</button>
+			<div class="veil"></div>
+		</div>
+		<div class="spot">
+			<button id="badged" type="button">Half covered</button>
+			<div class="badge"></div>
+		</div>
+		<div class="spot">
+			<button id="blocked" type="button">Covered</button>
+			<div class="blocker"></div>
+		</div>
+		<late-panel></late-panel>
+		<script>
+		customElements.define(
+			"late-panel",
+			class extends HTMLElement {
+				constructor () {
+					super();
+					const root = this.attachShadow( { mode: "closed" } );
+					window.addLateButton = () => {
+						const style = document.createElement( "style" );
+						style.textContent =
+							"button { width: 200px; height: 48px; border: 0; border-radius: 8px; background: #4cc38a; }";
+						const button = document.createElement( "button" );
+						button.id = "late";
+						button.textContent = "Late button";
+						root.append( style, button );
+					};
+				}
+			}
+		);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,8 @@
+references/
+node_modules/
+dist/
+.cache/
+artifacts/
+**/.DS_Store
+docs/
+.VSCodeCounter/

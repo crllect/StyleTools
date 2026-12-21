@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Page capture options fixture</title>
+		<style>
+		:root {
+			color-scheme: light dark;
+		}
+
+		body {
+			margin: 16px;
+			font: 14px system-ui, sans-serif;
+		}
+
+		#edit-target {
+			--brand: #3366ff;
+			padding: 8px;
+			width: 160px;
+			color: var(--brand);
+		}
+
+		#edit-target:hover {
+			color: rgb(255, 0, 0);
+		}
+
+		#clip {
+			display: block;
+			width: 160px;
+			height: 90px;
+		}
+
+		.field {
+			display: block;
+			margin: 4px 0;
+		}
+		</style>
+	</head>
+	<body>
+		<a id="link" href="next.html">Next page</a>
+		<div id="edit-target">Editable</div>
+		<video id="clip" muted loop playsinline>
+			<source src="clip.webm" type="video/webm">
+		</video>
+		<input id="text" class="field" type="text">
+		<input id="search" class="field" type="search">
+		<input id="url" class="field" type="url">
+		<input id="email" class="field" type="email">
+		<input id="tel" class="field" type="tel">
+		<input id="password" class="field" type="password">
+		<textarea id="area" class="field"></textarea>
+		<iframe id="child" src="page-capture-options-frame.html" width="320" height="120"></iframe>
+		<script>
+		const values = {
+			text: "hello text",
+			search: "find me",
+			url: "https://example.com/a",
+			email: "a@b.c",
+			tel: "+1 555",
+			password: "s3cret",
+			area: "area text"
+		};
+		for ( const [ id, value ] of Object.entries( values ) ) {
+			document.getElementById( id ).value = value;
+		}
+		</script>
+	</body>
+</html>

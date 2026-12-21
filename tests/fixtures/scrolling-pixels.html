@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Scrolling pixels fixture</title>
+		<style>
+		body {
+			margin: 0;
+			height: 3000px;
+			background: #ffffff;
+		}
+
+		#tall {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 600px;
+			height: 3000px;
+		}
+
+		#scroller {
+			position: absolute;
+			left: 700px;
+			top: 700px;
+			width: 300px;
+			height: 300px;
+			overflow: auto;
+		}
+
+		#scroller img {
+			display: block;
+			width: 300px;
+			height: 900px;
+		}
+		</style>
+	</head>
+	<body>
+		<canvas id="tall"></canvas>
+		<div id="scroller"><img alt="Bands"></div>
+		<script>
+		const scale = window.devicePixelRatio || 1;
+		const tall = document.getElementById( "tall" );
+		tall.width = Math.round( 600 * scale );
+		tall.height = Math.round( 3000 * scale );
+		const context = tall.getContext( "2d" );
+		context.scale( scale, scale );
+		context.fillStyle = "#ffffff";
+		context.fillRect( 0, 0, 600, 3000 );
+		context.fillStyle = "#1f2937";
+		context.fillRect( 120, 200, 210, 60 );
+		context.fillRect( 380, 1300, 220, 60 );
+
+		const band = document.createElement( "canvas" );
+		band.width = 300;
+		band.height = 900;
+		const bandContext = band.getContext( "2d" );
+		bandContext.fillStyle = "#f8fafc";
+		bandContext.fillRect( 0, 0, 300, 900 );
+		bandContext.fillStyle = "#7c2d12";
+		bandContext.fillRect( 0, 500, 300, 60 );
+		document.querySelector( "#scroller img" ).src = band.toDataURL( "image/png" );
+		</script>
+	</body>
+</html>

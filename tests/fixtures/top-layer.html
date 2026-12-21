@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Top layer</title>
+		<style>
+		dialog::backdrop {
+			backdrop-filter: blur(8px);
+			background: rgb(0 0 0 / 0.2);
+		}
+		dialog {
+			padding: 24px;
+		}
+		dialog button {
+			width: 160px;
+			height: 40px;
+		}
+		</style>
+	</head>
+	<body>
+		<p>Behind the dialog</p>
+		<dialog id="dialog"><button id="inside">Inside</button></dialog>
+		<dialog id="nested"><button id="nestedButton">Nested</button></dialog>
+		<dialog id="light" closedby="any"><button id="lightButton">Light</button></dialog>
+		<div id="shadowHost"></div>
+		<script>
+		window.buttonClicks = 0;
+		window.pageClicks = 0;
+		document.querySelectorAll( "dialog button" ).forEach( ( button ) =>
+			button.addEventListener( "click", () => window.buttonClicks++ )
+		);
+		document.addEventListener( "click", () => window.pageClicks++ );
+		const dialog = document.getElementById( "dialog" );
+		dialog.addEventListener( "click", ( event ) => {
+			if ( event.target === dialog ) dialog.close();
+		} );
+		const shadowRoot = document.getElementById( "shadowHost" ).attachShadow( { mode: "open" } );
+		shadowRoot.innerHTML = `
+			<style>
+			dialog { padding: 24px; }
+			button { width: 160px; height: 40px; }
+			</style>
+			<dialog id="shadowDialog"><button id="shadowButton">Shadow</button></dialog>
+		`;
+		shadowRoot.getElementById( "shadowButton" ).addEventListener(
+			"click",
+			() => window.buttonClicks++
+		);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,13 @@
+@import url("data:text/css,.pulled:not(:hover)%20.item%20%7B%20opacity%3A%200.25%3B%20%7D");
+
+.far:not(:hover) .item {
+	opacity: 0.3;
+}
+
+.far:hover .item {
+	color: rgb(220, 38, 38);
+}
+
+.pulled:hover .item {
+	color: rgb(22, 163, 74);
+}

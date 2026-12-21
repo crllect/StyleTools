@@ -1,0 +1,12 @@
+const scale = window.devicePixelRatio || 1;
+const canvas = document.getElementById( "curves" );
+canvas.width = Math.round( 600 * scale );
+canvas.height = Math.round( 600 * scale );
+const context = canvas.getContext( "2d" );
+context.scale( scale, scale );
+context.fillStyle = "#ffffff";
+context.fillRect( 0, 0, 600, 600 );
+context.fillStyle = "#1f2937";
+context.beginPath();
+context.arc( 300, 300, 80, 0, Math.PI * 2 );
+context.fill();

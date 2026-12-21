@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Re-render fixture</title>
+		<style>
+		:root {
+			--x: rgb(0, 0, 0);
+		}
+		body {
+			margin: 0;
+			padding: 24px;
+			font-family: sans-serif;
+		}
+		.lists {
+			display: flex;
+			gap: 40px;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="lists">
+			<ul id="plain" class="list"></ul>
+			<open-list id="openHost"></open-list>
+			<closed-list id="closedHost"></closed-list>
+		</div>
+		<script>
+		const names = [ "Alpha", "Bravo", "Charlie", "Delta", "Echo" ];
+		const itemCss = "li { padding: 6px 12px; color: var(--x); }";
+		let renders = 0;
+		const roots = { plain: document };
+
+		const listIn = ( where ) =>
+			where === "plain"
+				? document.getElementById( "plain" )
+				: roots[where].querySelector( "ul" );
+
+		const renderInto = ( list ) => {
+			const shift = renders % names.length;
+			const ordered = [ ...names.slice( shift ), ...names.slice( 0, shift ) ];
+			list.replaceChildren(
+				...ordered.map( ( name ) => {
+					const item = document.createElement( "li" );
+					item.className = renders % 2 === 0 ? "item item-even" : "item item-odd";
+					item.textContent = name;
+					return item;
+				} )
+			);
+		};
+
+		const defineList = ( tag, mode, where ) =>
+			customElements.define(
+				tag,
+				class extends HTMLElement {
+					connectedCallback () {
+						const root = this.attachShadow( { mode } );
+						const style = document.createElement( "style" );
+						style.textContent = itemCss;
+						root.append( style, document.createElement( "ul" ) );
+						roots[where] = root;
+						renderInto( listIn( where ) );
+					}
+				}
+			);
+
+		const style = document.createElement( "style" );
+		style.textContent = itemCss;
+		document.head.append( style );
+		defineList( "open-list", "open", "open" );
+		defineList( "closed-list", "closed", "closed" );
+		renderInto( listIn( "plain" ) );
+
+		window.rerender = () => {
+			renders++;
+			[ "plain", "open", "closed" ].forEach( ( where ) => renderInto( listIn( where ) ) );
+		};
+
+		const itemOf = ( where, name ) =>
+			[ ...listIn( where ).children ].find( ( item ) => item.textContent === name );
+
+		window.boxOf = ( where, name ) => {
+			const { x, y, width, height } = itemOf( where, name ).getBoundingClientRect();
+			return { x: x + width / 2, y: y + height / 2 };
+		};
+
+		window.colorsIn = ( where ) =>
+			Object.fromEntries(
+				names.map( ( name ) => [ name, getComputedStyle( itemOf( where, name ) ).color ] )
+			);
+
+		window.editMarks = () =>
+			[ document, roots.open, roots.closed ].reduce(
+				( count, root ) => count + root.querySelectorAll( "[data-st-edit]" ).length,
+				0
+			);
+
+		window.ownSheetsLeft = () =>
+			document.querySelectorAll( "style[id^='st-variable']" ).length
+			+ [ roots.open, roots.closed ].reduce(
+				( count, root ) =>
+					count
+					+ root
+						.adoptedStyleSheets
+						.filter( ( sheet ) =>
+							[ ...sheet.cssRules ].some( ( rule ) =>
+								rule.cssText.includes( "data-st-edit" )
+							)
+						)
+						.length,
+				0
+			);
+		</script>
+	</body>
+</html>

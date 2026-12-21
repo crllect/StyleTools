@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture authored values</title>
+		<style>
+		*,
+		::before,
+		::after {
+			box-sizing: border-box;
+		}
+		body {
+			margin: 0;
+			padding: 40px;
+			font: 16px/1.5 system-ui, sans-serif;
+		}
+		.holder {
+			position: relative;
+			height: 260px;
+		}
+		.pin-card {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 320px;
+			padding: 32px 0 24px;
+			background: #f8fafc;
+			border-radius: 8px;
+		}
+		.pin-card::before {
+			content: "";
+			position: absolute;
+			inset: -1px;
+			border: 1px solid #cbd5e1;
+			border-radius: 9px;
+			pointer-events: none;
+		}
+		.dot {
+			position: absolute;
+			top: 8px;
+			right: 12px;
+			width: 16px;
+			height: 16px;
+			border-radius: 50%;
+			background: #e11d48;
+		}
+		.tag {
+			position: absolute;
+			right: 40px;
+			font-size: 12px;
+			color: #0f172a;
+		}
+		.pin {
+			--pin-edge: 4px;
+			position: absolute;
+			inset: var(--pin-edge) auto auto var(--pin-edge);
+			width: 8px;
+			height: 8px;
+			background: #22c55e;
+		}
+		.bar {
+			width: 80%;
+			height: 8px;
+			background: #334155;
+		}
+		.fixed {
+			width: 300px;
+			height: 8px;
+			margin-top: 4px;
+			background: #94a3b8;
+		}
+		.glyph {
+			display: block;
+			width: 20px;
+			height: 20px;
+			margin-top: 8px;
+		}
+		.stop-start {
+			stop-color: #f43f5e;
+		}
+		.plain {
+			display: block;
+			margin-top: 8px;
+		}
+		.dark {
+			margin: 8px 0 0;
+			color: #ffffff;
+			font-size: 0;
+			font-weight: 700;
+		}
+		.light {
+			color: #000000;
+			font-size: 16px;
+			font-weight: 400;
+		}
+		.version {
+			display: inline-flex;
+			margin-top: 8px;
+			padding: 4px 8px;
+			font: 14px system-ui, sans-serif;
+			border: 1px solid #cbd5e1;
+			border-radius: 4px;
+			background: #ffffff;
+		}
+		.code {
+			position: relative;
+			width: 360px;
+			margin: 0;
+			padding: 12px;
+			counter-reset: line;
+			font: 13px/20px ui-monospace, monospace;
+			color: #e2e8f0;
+			background: #0f172a;
+			border-radius: 8px;
+		}
+		.code .line {
+			display: block;
+			margin-left: 36px;
+			counter-increment: line;
+		}
+		.code .line::before {
+			content: counter(line);
+			position: absolute;
+			left: 12px;
+			color: #64748b;
+		}
+		.signin-holder {
+			display: inline-block;
+			margin-top: 16px;
+			padding: 16px;
+			background: #4f46e5;
+		}
+		.signin {
+			position: relative;
+			display: inline-block;
+			padding: 8px 20px;
+			border-radius: 999px;
+			color: #ffffff;
+			font: 600 15px/20px system-ui, sans-serif;
+			text-decoration: none;
+		}
+		.signin::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border: 1px solid #ffffff;
+			border-radius: inherit;
+		}
+		.signin-label {
+			opacity: 0;
+		}
+		.signin-cutout {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			border-radius: inherit;
+			pointer-events: none;
+		}
+		.cutout-text {
+			font-weight: 800;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="holder">
+			<div class="pin-card" id="pin" aria-label="Pin card">
+				<span class="dot"></span>
+				<span class="tag">New</span>
+				<span class="pin"></span>
+				<div class="bar"></div>
+				<div class="fixed"></div>
+				<svg
+					class="glyph"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					aria-hidden="true"
+				>
+					<defs>
+						<linearGradient id="glyph-fill" x1="0" x2="1">
+							<stop class="stop-start" offset="0" />
+							<stop offset="1" style="stop-color: #2563eb" />
+						</linearGradient>
+						<mask id="glyph-mask">
+							<rect width="24" height="24" fill="#ffffff" />
+							<circle cx="12" cy="12" r="5" fill="#000000" />
+						</mask>
+					</defs>
+					<rect width="24" height="24" fill="url(#glyph-fill)" mask="url(#glyph-mask)" />
+				</svg>
+				<svg
+					class="plain"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="#16a34a"
+					aria-hidden="true"
+				>
+					<rect width="24" height="24" />
+				</svg>
+				<p class="dark"><span class="light">Light</span></p>
+				<button class="version" id="version"></button>
+			</div>
+		</div>
+		<pre
+			class="code"
+			id="code"
+			aria-label="Code lines"
+		><span class="line">const a = 1;</span><span class="line">const b = 2;</span><span class="line">const c = 3;</span><span class="line">const d = 4;</span><span class="line">const e = 5;</span><span class="line">const f = 6;</span><span class="line">const g = 7;</span><span class="line">const h = 8;</span><span class="line">const i = 9;</span><span class="line">const j = 10;</span><span class="line">const k = 11;</span><span class="line">const l = 12;</span></pre>
+		<div class="signin-holder">
+			<a class="signin" id="signin" href="#" aria-label="Sign in">
+				<span class="signin-label">Sign in</span>
+				<svg class="signin-cutout" aria-hidden="true">
+					<defs>
+						<mask id="cutout-mask">
+							<rect width="100%" height="100%" fill="#ffffff" />
+							<text
+								class="cutout-text"
+								x="50%"
+								y="50%"
+								text-anchor="middle"
+								dominant-baseline="central"
+								fill="#000000"
+							>
+								Sign in
+							</text>
+						</mask>
+					</defs>
+					<rect width="100%" height="100%" fill="currentColor" mask="url(#cutout-mask)" />
+				</svg>
+			</a>
+		</div>
+		<script>
+		const version = document.getElementById( "version" );
+		version.append(
+			document.createTextNode( "v" ),
+			document.createComment( "" ),
+			document.createTextNode( "4.3" )
+		);
+		</script>
+	</body>
+</html>

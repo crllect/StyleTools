@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Measure in a frame</title>
+		<style>
+		body {
+			margin: 0;
+		}
+		iframe {
+			position: absolute;
+			left: 40px;
+			top: 40px;
+			width: 400px;
+			height: 300px;
+			border: 0;
+		}
+		</style>
+	</head>
+	<body>
+		<iframe
+			id="frame"
+			title="Inner"
+			srcdoc="<!DOCTYPE html><html lang=en><style>body{margin:0;height:1000px}.box{position:absolute;left:50px;top:60px;width:120px;height:80px;background:#3366ff}</style><div class=box></div></html>"
+		></iframe>
+	</body>
+</html>

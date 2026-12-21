@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Loupe fixture</title>
+		<style>
+		body {
+			margin: 0;
+			background: #ffffff;
+		}
+
+		#stripes {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 600px;
+			height: 300px;
+		}
+
+		#solid {
+			position: absolute;
+			left: 0;
+			top: 320px;
+			width: 600px;
+			height: 300px;
+			border: 0;
+		}
+		</style>
+	</head>
+	<body>
+		<canvas id="stripes"></canvas>
+		<iframe
+			id="solid"
+			title="Solid"
+			srcdoc="<!DOCTYPE html><html lang=en><style>html,body{margin:0;height:100%;background:#2a9d8f}</style></html>"
+		></iframe>
+		<script src="loupe.js"></script>
+	</body>
+</html>

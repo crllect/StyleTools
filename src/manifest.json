@@ -1,0 +1,49 @@
+{
+	"manifest_version": 3,
+	"name": "StyleTools",
+	"version": "1.0.0",
+	"description": "A CSS debugger that lives in DevTools: inspect, measure, capture components, pick colors and slow down motion.",
+	"minimum_chrome_version": "120",
+	"icons": {
+		"16": "icons/icon16.png",
+		"32": "icons/icon32.png",
+		"48": "icons/icon48.png",
+		"128": "icons/icon128.png"
+	},
+	"permissions": [
+		"activeTab",
+		"scripting",
+		"storage",
+		"clipboardWrite",
+		"alarms",
+		"offscreen"
+	],
+	"optional_permissions": [
+		"cookies",
+		"browsingData",
+		"userScripts"
+	],
+	"optional_host_permissions": [
+		"<all_urls>"
+	],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"action": {
+		"default_title": "StyleTools",
+		"default_popup": "pages/popup.html",
+		"default_icon": {
+			"16": "icons/icon16.png",
+			"32": "icons/icon32.png"
+		}
+	},
+	"devtools_page": "pages/devtools/devtools.html",
+	"sandbox": {
+		"pages": [
+			"pages/interactive.html"
+		]
+	},
+	"content_security_policy": {
+		"extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+	}
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frame surfaces</title>
+		<style>
+		body {
+			margin: 0;
+			font-family: "Frame Serif", serif;
+		}
+
+		#swatch {
+			position: absolute;
+			left: 20px;
+			top: 20px;
+			width: 80px;
+			height: 40px;
+			background: #c0ffee;
+		}
+
+		#raised {
+			position: absolute;
+			left: 120px;
+			top: 20px;
+			width: 60px;
+			height: 40px;
+			z-index: 7;
+			background: #dddddd;
+		}
+
+		#frame-wrapper {
+			position: absolute;
+			left: 20px;
+			top: 100px;
+			padding: 20px;
+			background: #eeeeee;
+		}
+
+		#frame-button {
+			padding: 8px 16px;
+		}
+		</style>
+	</head>
+	<body>
+		<div id="swatch"></div>
+		<div id="raised">Raised</div>
+		<div id="frame-wrapper">
+			<button id="frame-button"><span id="frame-label">Press</span></button>
+		</div>
+	</body>
+</html>

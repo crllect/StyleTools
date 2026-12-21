@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Timeline scale fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 20px;
+			font: 16px sans-serif;
+		}
+
+		.box {
+			width: 40px;
+			height: 40px;
+			margin-bottom: 12px;
+			background: #2563eb;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-play-state: paused;
+		}
+
+		@keyframes fade {
+			to {
+				opacity: 0.2;
+			}
+		}
+
+		@keyframes drift {
+			to {
+				transform: translateX(300px);
+			}
+		}
+
+		@keyframes pulse {
+			to {
+				transform: scale(1.2);
+			}
+		}
+
+		#short {
+			animation-name: fade;
+			animation-duration: 2s;
+		}
+
+		#long {
+			animation-name: drift;
+			animation-duration: 7s;
+			animation-iteration-count: 2;
+		}
+
+		#loop {
+			animation-name: pulse;
+			animation-duration: 0.5s;
+			animation-iteration-count: infinite;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="box" id="short"></div>
+		<div class="box" id="long"></div>
+		<div class="box" id="loop"></div>
+	</body>
+</html>
