@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture accuracy fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 32px;
+			font: 16px/1.4 system-ui, sans-serif;
+			background: #f4f4f6;
+		}
+
+		section {
+			margin-bottom: 24px;
+		}
+
+		.action {
+			padding: 8px 16px;
+			border: 0;
+			border-radius: 8px;
+			color: rgb(255, 255, 255);
+			background: rgb(37, 99, 235);
+		}
+
+		.action:disabled {
+			color: rgb(156, 163, 175);
+			background: rgb(229, 231, 235);
+		}
+
+		.row {
+			display: flex;
+			gap: 8px;
+			align-items: center;
+		}
+
+		.press {
+			padding: 8px 16px;
+			border: 0;
+			color: rgb(17, 24, 39);
+			background: rgb(229, 231, 235);
+		}
+
+		.press:hover,
+		.press:active {
+			background: rgb(191, 219, 254);
+		}
+
+		.squeeze {
+			padding: 8px 16px;
+			border: 0;
+			color: rgb(17, 24, 39);
+			background: rgb(229, 231, 235);
+		}
+
+		.squeeze:hover {
+			background: rgb(191, 219, 254);
+		}
+
+		.squeeze:active {
+			background: rgb(191, 219, 254);
+			scale: 0.96;
+		}
+
+		.menu,
+		.solo,
+		.far,
+		.pulled {
+			display: flex;
+			gap: 8px;
+			padding: 8px;
+			background: rgb(255, 255, 255);
+		}
+
+		.item {
+			padding: 4px 8px;
+			color: rgb(17, 24, 39);
+		}
+
+		.menu:not(:hover) .item {
+			opacity: 0.5;
+		}
+
+		.menu:hover .item {
+			opacity: 1;
+		}
+
+		.solo:not(:hover) {
+			.item {
+				opacity: 0.4;
+			}
+		}
+		</style>
+		<script>
+		const otherOrigin = location.origin.replace( "localhost", "127.0.0.1" );
+		const remote = document.createElement( "link" );
+		remote.rel = "stylesheet";
+		remote.href = `${otherOrigin}/capture-accuracy-remote.css`;
+		document.head.append( remote );
+		</script>
+	</head>
+	<body>
+		<section>
+			<button class="action" id="enabled">Save</button>
+			<button class="action" id="disabled-root" disabled>Save</button>
+			<fieldset disabled>
+				<button class="action" id="fieldset-root">Save</button>
+			</fieldset>
+		</section>
+		<section class="row">
+			<shadow-host id="host"></shadow-host>
+		</section>
+		<section>
+			<button class="press" id="press">Same</button>
+			<button class="squeeze" id="squeeze">Squeeze</button>
+		</section>
+		<section>
+			<nav class="menu" id="menu">
+				<span class="item">Home</span><span class="item">Docs</span>
+			</nav>
+			<nav class="solo" id="solo">
+				<span class="item">Home</span><span class="item">Docs</span>
+			</nav>
+			<nav class="far" id="far">
+				<span class="item">Home</span><span class="item">Docs</span>
+			</nav>
+			<nav class="pulled" id="pulled">
+				<span class="item">Home</span><span class="item">Docs</span>
+			</nav>
+		</section>
+		<section>
+			<iframe
+				id="far-frame"
+				title="Frame with a cross-origin stylesheet"
+				style="display: block; width: 240px; height: 96px; border: 0"
+			></iframe>
+		</section>
+		<script>
+		const frameOrigin = location.origin.replace( "localhost", "127.0.0.1" );
+		document.getElementById( "far-frame" ).srcdoc = `<!doctype html>
+			<html>
+				<head>
+					<link rel="stylesheet" href="${frameOrigin}/capture-accuracy-remote.css">
+					<style>
+						body { margin: 0; padding: 16px; }
+						.far { display: flex; gap: 8px; padding: 8px; background: rgb(255, 255, 255); }
+					</style>
+				</head>
+				<body>
+					<nav class="far" id="frame-far">
+						<span class="item">Home</span><span class="item">Docs</span>
+					</nav>
+				</body>
+			</html>`;
+		</script>
+		<script>
+		customElements.define(
+			"shadow-host",
+			class extends HTMLElement {
+				constructor () {
+					super();
+					const root = this.attachShadow( { mode: "open" } );
+					root.innerHTML = `<style>
+					:host { display: contents; }
+					button { padding: 8px 16px; border: 0; border-radius: 6px; color: rgb(255, 255, 255); background: rgb(22, 163, 74); }
+				</style><button class="inner">Shadow</button>`;
+				}
+			}
+		);
+		</script>
+	</body>
+</html>

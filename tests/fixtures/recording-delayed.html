@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Delayed recording</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 30px;
+			font: 16px system-ui, sans-serif;
+		}
+		img {
+			display: block;
+		}
+		#early {
+			width: 40px;
+			height: 40px;
+		}
+		#delayed {
+			width: 60px;
+			height: 60px;
+			margin-top: 20px;
+		}
+		#pulse {
+			width: 60px;
+			height: 60px;
+			margin-top: 20px;
+			background: #3366ff;
+			animation: pulse 2s linear infinite alternate;
+		}
+		@keyframes pulse {
+			to {
+				opacity: 0.2;
+			}
+		}
+		#hoverBox {
+			width: 120px;
+			height: 40px;
+			margin-top: 20px;
+			background-color: rgb(220, 220, 220);
+			transition: background-color 200ms linear;
+		}
+		#hoverBox:hover {
+			background-color: rgb(0, 128, 0);
+		}
+		#scroller {
+			width: 200px;
+			height: 100px;
+			margin-top: 20px;
+			overflow: auto;
+			background: #f4f4f4;
+		}
+		#scrollerContent {
+			height: 2000px;
+		}
+		#spacer {
+			height: 2400px;
+		}
+		#bottom {
+			height: 40px;
+			background: #ccc;
+		}
+		</style>
+	</head>
+	<body>
+		<img id="early" src="assets/tile.png" alt="Early">
+		<img id="delayed" alt="Delayed">
+		<div id="pulse"></div>
+		<div id="hoverBox"></div>
+		<div id="scroller">
+			<div id="scrollerContent"></div>
+		</div>
+		<div id="spacer"></div>
+		<div id="bottom"></div>
+	</body>
+</html>

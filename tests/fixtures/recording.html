@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Recording</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 30px;
+			font: 16px system-ui, sans-serif;
+		}
+		.row {
+			display: flex;
+			gap: 30px;
+			align-items: flex-start;
+		}
+		#pulse {
+			width: 80px;
+			height: 80px;
+			background: #3366ff;
+			animation: pulse 2s ease-in-out infinite alternate;
+		}
+		@keyframes pulse {
+			to {
+				opacity: 0.2;
+			}
+		}
+		#slide {
+			width: 60px;
+			height: 60px;
+			background: #e11d48;
+		}
+		#menu {
+			width: 160px;
+			max-height: 0;
+			overflow: hidden;
+			background: #eef;
+		}
+		#hoverMe {
+			width: 80px;
+			height: 30px;
+			background: rgb(200, 200, 200);
+		}
+		#hoverMe:hover {
+			background: rgb(0, 128, 0);
+		}
+		#menu.open {
+			max-height: 200px;
+		}
+		.sweepBox {
+			width: 40px;
+			height: 40px;
+			background-color: rgb(200, 200, 200);
+			transition: background-color 600ms linear;
+		}
+		.sweepBox:hover {
+			background-color: rgb(0, 128, 0);
+			transition: none;
+		}
+		video,
+		canvas {
+			width: 200px;
+			height: 120px;
+			background: #000;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="row">
+			<div id="pulse"></div>
+			<div style="width: 300px"><div id="slide"></div></div>
+			<div>
+				<span id="counter">0</span>
+				<nav id="menu"><a href="#a">One</a> <a href="#b">Two</a></nav>
+				<div id="hoverMe"></div>
+				<input id="field" aria-label="Field">
+			</div>
+		</div>
+		<div class="row" style="margin-top: 30px">
+			<video id="video" src="clip.webm" muted loop autoplay playsinline></video>
+			<canvas id="canvas" width="200" height="120"></canvas>
+		</div>
+		<div class="row" style="margin-top: 30px; gap: 10px">
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+			<div class="sweepBox"></div>
+		</div>
+		<div id="farAway" style="height: 40px; margin-top: 2000px; background: #ccc"></div>
+		<script>
+		window.sightings = 0;
+		new IntersectionObserver( ( entries ) => {
+			if ( entries.some( ( entry ) => entry.isIntersecting ) ) window.sightings++;
+		} )
+			.observe( document.getElementById( "farAway" ) );
+		document.getElementById( "slide" ).animate(
+			[ { transform: "translateX(0px)" }, { transform: "translateX(200px)" } ],
+			{ duration: 2000, iterations: Infinity, direction: "alternate" }
+		);
+		let count = 0;
+		setInterval( () => {
+			document.getElementById( "counter" ).textContent = String( ++count );
+		}, 300 );
+		setInterval( () => document.getElementById( "menu" ).classList.toggle( "open" ), 700 );
+		const context = document.getElementById( "canvas" ).getContext( "2d" );
+		const draw = ( time ) => {
+			context.fillStyle = `hsl(${( time / 10 ) % 360} 70% 50%)`;
+			context.fillRect( 0, 0, 200, 120 );
+			requestAnimationFrame( draw );
+		};
+		requestAnimationFrame( draw );
+		</script>
+	</body>
+</html>

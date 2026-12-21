@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Pause fixture</title>
+		<style>
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		nav {
+			display: flex;
+			gap: 40px;
+			padding: 20px;
+		}
+
+		.menu {
+			position: relative;
+			width: 160px;
+			padding: 10px;
+			background: #e5e7eb;
+		}
+
+		.submenu {
+			display: none;
+			position: absolute;
+			left: 0;
+			top: 100%;
+			margin: 0;
+			padding: 10px;
+			background: #111827;
+			color: #ffffff;
+		}
+
+		#css-menu:hover .submenu,
+		#js-menu.open .submenu {
+			display: block;
+		}
+
+		#button {
+			position: absolute;
+			left: 40px;
+			top: 200px;
+			padding: 12px 20px;
+			color: #ffffff;
+			border: 0;
+			background: #2563eb;
+		}
+
+		#button:hover {
+			background: #1d4ed8;
+		}
+
+		#button:focus-visible {
+			outline: 3px solid #f59e0b;
+		}
+
+		#button:active {
+			background: #1e3a8a;
+		}
+
+		#button:disabled {
+			opacity: 0.5;
+		}
+
+		#counters {
+			position: absolute;
+			left: 40px;
+			top: 280px;
+		}
+
+		#observed {
+			position: absolute;
+			left: 40px;
+			top: 340px;
+			width: 10px;
+			height: 10px;
+			background: #94a3b8;
+		}
+
+		iframe {
+			position: absolute;
+			left: 600px;
+			top: 200px;
+			width: 300px;
+			height: 200px;
+			border: 1px solid #333333;
+		}
+		</style>
+	</head>
+	<body>
+		<nav>
+			<div class="menu" id="css-menu">
+				Products
+				<ul class="submenu">
+					<li>Design</li>
+				</ul>
+			</div>
+			<div class="menu" id="js-menu">
+				Company
+				<ul class="submenu">
+					<li>About</li>
+				</ul>
+			</div>
+		</nav>
+		<button id="button">Get started</button>
+		<p id="counters">
+			<output id="ticks">0</output>
+			<output id="frames">0</output>
+		</p>
+		<script src="pause.js"></script>
+	</body>
+</html>

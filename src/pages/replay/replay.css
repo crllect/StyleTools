@@ -1,0 +1,52 @@
+html,
+body,
+#app {
+	height: 100%;
+}
+
+body {
+	overflow: hidden;
+}
+
+.replayShell {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+}
+
+.replayStage {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--page);
+}
+
+.replayFrame {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	border: 0;
+	background: #ffffff;
+	transform-origin: 0 0;
+}
+
+.replayControls {
+	flex: none;
+	padding: var(--space-3);
+	border-top: 1px solid var(--line);
+	background: var(--surface);
+}
+
+.replayControls > .settings {
+	width: min(100%, 760px);
+	margin: 0 auto;
+}
+
+.replayMessage {
+	margin: 0;
+	padding: 48px var(--space-4);
+	text-align: center;
+}

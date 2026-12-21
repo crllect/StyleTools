@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="version" content="build-1">
+		<title>Site build fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 40px;
+			font: 16px sans-serif;
+			color: #1b1f2a;
+			background: #ffffff;
+		}
+
+		.static {
+			width: 400px;
+			height: 120px;
+			background: #2d4f86;
+		}
+
+		.title {
+			margin: 24px 0;
+			font-size: 28px;
+			color: #1b1f2a;
+		}
+
+		.second .title {
+			color: #c0392b;
+		}
+
+		#promo {
+			width: 300px;
+			height: 80px;
+			background: #f5a524;
+		}
+
+		.footer {
+			width: 400px;
+			height: 60px;
+			margin-top: 24px;
+			background: #4cc38a;
+		}
+		</style>
+		<script>
+		window.build = new URLSearchParams( location.search ).get( "build" ) === "2" ? 2 : 1;
+		if ( window.build === 2 ) {
+			document.documentElement.classList.add( "second" );
+			document.querySelector( "meta[name='version']" ).content = "build-2";
+		}
+		</script>
+	</head>
+	<body>
+		<div class="static"></div>
+		<h1 class="title">Site history</h1>
+		<button id="work" type="button">Do work</button>
+		<div class="footer"></div>
+		<script>
+		if ( window.build === 2 ) {
+			const promo = document.createElement( "div" );
+			promo.id = "promo";
+			promo.textContent = "New";
+			document.querySelector( ".footer" ).before( promo );
+		}
+		const busy = ( milliseconds ) => {
+			const until = performance.now() + milliseconds;
+			while ( performance.now() < until ) {
+			}
+		};
+		const slowWork = () => busy( window.build === 2 ? 320 : 80 );
+		document.getElementById( "work" ).addEventListener( "click", slowWork );
+		</script>
+	</body>
+</html>

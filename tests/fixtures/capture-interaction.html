@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture interaction fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 48px;
+			font: 15px/1.4 system-ui, sans-serif;
+			background: #f4f4f6;
+		}
+
+		.widgets {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			width: 320px;
+			padding: 16px;
+			border-radius: 12px;
+			background: #ffffff;
+		}
+
+		.menu-button,
+		.tab {
+			padding: 6px 12px;
+			border: 1px solid #c9cbd6;
+			border-radius: 6px;
+			background: #f7f7fa;
+			font: inherit;
+		}
+
+		.menu-list {
+			display: none;
+			margin: 0;
+			padding: 8px;
+			list-style: none;
+			border-radius: 8px;
+			background: #e8ecfb;
+		}
+
+		.menu.open .menu-list {
+			display: block;
+		}
+
+		.switch {
+			width: 44px;
+			height: 24px;
+			padding: 2px;
+			border: 0;
+			border-radius: 12px;
+			background: #c9cbd6;
+		}
+
+		.switch .knob {
+			display: block;
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: #ffffff;
+		}
+
+		.switch.on {
+			background: #3d7bfd;
+		}
+
+		.switch.on .knob {
+			margin-left: 20px;
+		}
+
+		.tabs {
+			display: flex;
+			gap: 6px;
+		}
+
+		.tab[aria-selected="true"] {
+			border-color: #3d7bfd;
+			background: #dfe8ff;
+		}
+
+		.panel {
+			padding: 8px;
+			border-radius: 8px;
+			background: #f0f1f5;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="widgets">
+			<div class="menu">
+				<button class="menu-button" aria-expanded="false">Menu</button>
+				<ul class="menu-list">
+					<li>Profile</li>
+					<li>Sign out</li>
+				</ul>
+			</div>
+			<button class="switch" role="switch" aria-checked="false" aria-label="Dark mode">
+				<span class="knob"></span>
+			</button>
+			<div class="tabs" role="tablist">
+				<button class="tab" role="tab" aria-selected="true">First</button>
+				<button class="tab" role="tab" aria-selected="false">Second</button>
+				<button class="tab" role="tab" aria-selected="false">Third</button>
+			</div>
+			<p class="panel">First panel</p>
+		</div>
+		<script>
+		const menu = document.querySelector( ".menu" );
+		const menuButton = document.querySelector( ".menu-button" );
+		menuButton.addEventListener( "click", () => {
+			menu.classList.toggle( "open" );
+			menuButton.setAttribute( "aria-expanded", String( menu.classList.contains( "open" ) ) );
+		} );
+		const darkSwitch = document.querySelector( ".switch" );
+		darkSwitch.addEventListener( "click", () => {
+			const isOn = darkSwitch.classList.toggle( "on" );
+			darkSwitch.setAttribute( "aria-checked", String( isOn ) );
+		} );
+		const panel = document.querySelector( ".panel" );
+		document.querySelectorAll( ".tab" ).forEach( ( tab ) => {
+			tab.addEventListener( "click", () => {
+				document.querySelectorAll( ".tab" ).forEach( ( other ) =>
+					other.setAttribute( "aria-selected", String( other === tab ) )
+				);
+				panel.textContent = `${tab.textContent} panel`;
+			} );
+		} );
+		</script>
+	</body>
+</html>

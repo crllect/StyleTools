@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Motion fixture</title>
+		<style>
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		.lane {
+			position: absolute;
+			left: 20px;
+			width: 40px;
+			height: 40px;
+			background: #2563eb;
+		}
+
+		#css {
+			top: 20px;
+			animation: slide 4s linear infinite;
+		}
+
+		#waapi {
+			top: 80px;
+		}
+
+		#tween {
+			top: 140px;
+			background: #16a34a;
+		}
+
+		@keyframes slide {
+			to {
+				transform: translateX(300px);
+			}
+		}
+
+		video {
+			position: absolute;
+			left: 20px;
+			top: 220px;
+		}
+
+		canvas {
+			position: absolute;
+			left: 220px;
+			top: 220px;
+		}
+		</style>
+		<script src="/vendor/gsap.min.js"></script>
+	</head>
+	<body>
+		<div class="lane" id="css"></div>
+		<div class="lane" id="waapi"></div>
+		<div class="lane" id="tween"></div>
+		<video id="clip" src="clip.webm" width="160" height="90" muted loop autoplay playsinline>
+		</video>
+		<canvas id="gl" width="120" height="90"></canvas>
+		<script src="motion-media.js"></script>
+	</body>
+</html>

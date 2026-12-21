@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frame with changes</title>
+		<style>
+		:root {
+			--frame-accent: #00aa55;
+		}
+
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#frame-button {
+			position: absolute;
+			left: 40px;
+			top: 40px;
+			width: 160px;
+			height: 40px;
+			color: var(--frame-accent);
+			background-color: #445566;
+		}
+
+		#frame-button:hover {
+			background-color: #aa0000;
+		}
+		</style>
+	</head>
+	<body>
+		<button id="frame-button">Frame</button>
+	</body>
+</html>

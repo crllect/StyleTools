@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Sandboxed frame</title>
+		<style>
+		:root {
+			--sandbox-accent: rgb(20, 120, 200);
+		}
+
+		body {
+			margin: 0;
+			font: 14px sans-serif;
+		}
+
+		#sandbox-button {
+			margin: 12px;
+			padding: 6px 12px;
+			color: var(--sandbox-accent);
+		}
+
+		#sandbox-button:hover {
+			background-color: rgb(250, 200, 0);
+		}
+		</style>
+	</head>
+	<body>
+		<button id="sandbox-button">Sandboxed</button>
+	</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Huge DOM</title>
+		<script>
+		const rules = [ ":root {" ];
+		for ( let index = 0; index < 400; index++ ) {
+			rules.push( `--color-${index}: hsl(${index % 360} 60% 50%);` );
+			rules.push( `--space-${index}: ${index % 40}px;` );
+		}
+		rules.push( "}" );
+		for ( let index = 0; index < 3000; index++ ) {
+			rules.push(
+				`.item-${index % 1000}${index >= 1000 ? `:hover` : ""} { color: var(--color-${
+					index % 400
+				}); padding: var(--space-${index % 400}); }`
+			);
+		}
+		const style = document.createElement( "style" );
+		style.textContent = rules.join( " " );
+		document.head.append( style );
+		window.longTasks = [];
+		new PerformanceObserver( ( list ) => {
+			for ( const entry of list.getEntries() ) window.longTasks.push( entry.duration );
+		} )
+			.observe( { type: "longtask", buffered: false } );
+		</script>
+		<style>
+		body {
+			margin: 0;
+			font: 13px system-ui, sans-serif;
+		}
+		.row {
+			display: flex;
+			gap: 2px;
+			padding: 1px;
+		}
+		.cell {
+			width: 20px;
+			height: 8px;
+			background: #dde;
+		}
+		#target {
+			padding: 12px 20px;
+			color: #fff;
+			background: #3366ff;
+			border: 0;
+			border-radius: 8px;
+		}
+		</style>
+	</head>
+	<body>
+		<button id="target">Target</button>
+		<main id="grid"></main>
+		<script>
+		const grid = document.getElementById( "grid" );
+		const fragment = document.createDocumentFragment();
+		for ( let rowIndex = 0; rowIndex < 1000; rowIndex++ ) {
+			const row = document.createElement( "div" );
+			row.className = `row item-${rowIndex % 1000}`;
+			for ( let cellIndex = 0; cellIndex < 19; cellIndex++ ) {
+				const cell = document.createElement( "span" );
+				cell.className = `cell item-${( rowIndex * 19 + cellIndex ) % 1000}`;
+				row.append( cell );
+			}
+			fragment.append( row );
+		}
+		grid.append( fragment );
+		</script>
+	</body>
+</html>

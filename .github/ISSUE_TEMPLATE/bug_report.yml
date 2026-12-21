@@ -1,0 +1,97 @@
+name: Bug report
+description: Something in StyleTools is broken or behaves unexpectedly
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing issues before opening a new one.
+
+        **Issues are public.** Don't include authentication tokens, cookies, credentials, private website content, personal information or other sensitive data, and check screenshots, recordings and logs for them.
+
+        **Security vulnerabilities** don't belong here. Follow the security policy in the repository's Security tab.
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong?
+      description: A short description of the problem.
+    validations:
+      required: true
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Affected feature
+      options:
+        - Inspect
+        - Measure
+        - Components (Capture)
+        - Picker
+        - Colors
+        - Motion
+        - Pause
+        - Light and dark
+        - Page
+        - Tokens
+        - Site
+        - Scripts
+        - Record
+        - Home
+        - Elements sidebar pane
+        - Library
+        - Profile report page
+        - Popup or site access
+        - Build or development tooling
+        - Other or not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StyleTools version
+      description: Shown on chrome://extensions. Add the commit if you built from source.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome, with the full version from chrome://version
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Affected website
+      description: Only if it is public and safe to share. Remove query strings and private paths.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, recordings, console errors or output
+      description: Optional. Remove sensitive data first.

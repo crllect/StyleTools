@@ -1,0 +1,7 @@
+:root {
+	--imported: 4px;
+}
+
+.menuItem {
+	border-bottom: 1px solid #dddddd;
+}

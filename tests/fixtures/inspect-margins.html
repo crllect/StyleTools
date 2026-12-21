@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Inspect margins fixture</title>
+		<style>
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#wrap {
+			position: relative;
+			width: 1000px;
+			padding-top: 20px;
+		}
+
+		#centered {
+			width: 400px;
+			height: 40px;
+			margin: 0 auto;
+			background: #4c6ef5;
+		}
+
+		#bar {
+			display: flex;
+			width: 600px;
+			margin-top: 40px;
+		}
+
+		#pushed {
+			width: 100px;
+			height: 40px;
+			margin-left: auto;
+			background: #12b886;
+		}
+
+		#percent {
+			width: 200px;
+			height: 40px;
+			margin: 40px 0 0 10%;
+			background: #fab005;
+		}
+
+		#padded {
+			height: 20px;
+			padding: 0 5%;
+			background: #7048e8;
+		}
+
+		#first {
+			height: 20px;
+			margin-bottom: 30px;
+			background: #868e96;
+		}
+
+		#second {
+			height: 20px;
+			margin-top: 10px;
+			background: #495057;
+		}
+
+		#capped {
+			width: 1200px;
+			max-width: 400px;
+			height: 20px;
+			background: #c92a2a;
+		}
+
+		#absolute {
+			position: absolute;
+			top: 500px;
+			left: 50%;
+			width: 50px;
+			height: 20px;
+			background: #1864ab;
+		}
+		</style>
+	</head>
+	<body>
+		<div id="wrap">
+			<div id="centered"></div>
+			<div id="bar">
+				<div id="pushed"></div>
+			</div>
+			<div id="percent"></div>
+			<div id="padded"></div>
+			<div id="first"></div>
+			<div id="second"></div>
+			<div id="capped"></div>
+			<div id="absolute"></div>
+		</div>
+	</body>
+</html>

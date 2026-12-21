@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frame with tokens</title>
+		<style>
+		:root {
+			--frame-accent: #00aa55;
+			--shared-space: 12px;
+			--brand: #445566;
+		}
+
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#frame-button {
+			position: absolute;
+			left: 40px;
+			top: 40px;
+			width: 160px;
+			height: 40px;
+			padding: var(--shared-space);
+			color: var(--frame-accent);
+			background-color: var(--brand);
+		}
+		</style>
+	</head>
+	<body>
+		<button id="frame-button">Frame</button>
+	</body>
+</html>

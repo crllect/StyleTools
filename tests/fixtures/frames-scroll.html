@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Frames that scroll</title>
+		<style>
+		body {
+			margin: 0;
+			height: 3000px;
+			font: 16px sans-serif;
+		}
+
+		iframe {
+			position: absolute;
+			width: 400px;
+			height: 300px;
+			border: 0;
+		}
+
+		#outer {
+			left: 40px;
+			top: 40px;
+		}
+
+		#same {
+			left: 40px;
+			top: 380px;
+		}
+
+		#scaled {
+			left: 520px;
+			top: 40px;
+			transform: scale(0.5);
+			transform-origin: 0 0;
+		}
+
+		#top-box {
+			position: absolute;
+			left: 600px;
+			top: 450px;
+			width: 100px;
+			height: 40px;
+			background: #cccccc;
+		}
+		</style>
+	</head>
+	<body>
+		<iframe id="same" src="/frame-scroll.html"></iframe>
+		<div id="top-box"></div>
+		<script src="frames-scroll.js"></script>
+	</body>
+</html>

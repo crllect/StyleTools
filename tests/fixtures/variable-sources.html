@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Variable sources fixture</title>
+		<style>
+		:root {
+			--brand: #111111;
+		}
+		.dark {
+			--brand: #222222;
+		}
+		@media (min-width: 1px) {
+			.card {
+				--brand: #333333;
+			}
+		}
+		@media (max-width: 1px) {
+			.card {
+				--brand: #999999;
+			}
+		}
+		body {
+			margin: 0;
+			padding: 40px;
+		}
+		.box {
+			width: 80px;
+			height: 40px;
+			margin-bottom: 20px;
+			background: var(--brand);
+		}
+		</style>
+	</head>
+	<body>
+		<div class="box" id="plain"></div>
+		<div class="dark"><div class="box" id="dark"></div></div>
+		<div class="card"><div class="box" id="card"></div></div>
+		<div class="box" id="inline" style="--brand: #444444"></div>
+	</body>
+</html>

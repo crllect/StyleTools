@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture calendar fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 48px;
+			font: 14px/1.4 system-ui, sans-serif;
+			background: #f4f4f6;
+		}
+
+		.calendars {
+			display: flex;
+			align-items: flex-start;
+			gap: 16px;
+			width: 540px;
+			padding: 16px;
+			border-radius: 12px;
+			background: #ffffff;
+		}
+
+		.calendar {
+			width: 250px;
+			padding: 12px;
+			border: 1px solid #dfe2ea;
+			border-radius: 10px;
+			background: #fbfbfd;
+		}
+
+		.calendar__header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 8px;
+		}
+
+		.calendar__title {
+			font-weight: 600;
+		}
+
+		.calendar__prev,
+		.calendar__next {
+			width: 26px;
+			height: 26px;
+			padding: 0;
+			border: 1px solid #c9cbd6;
+			border-radius: 6px;
+			background: #f7f7fa;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.calendar__days {
+			display: grid;
+			grid-template-columns: repeat(7, 1fr);
+			gap: 4px;
+		}
+
+		.day {
+			position: relative;
+			height: 30px;
+			padding: 0;
+			border: 1px solid #d5d8e2;
+			border-radius: 6px;
+			background: #ffffff;
+			color: #1b1d23;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.day[hidden] {
+			display: none;
+		}
+
+		.day.selected {
+			height: 38px;
+			border-color: #3d7bfd;
+			background: #3d7bfd;
+			color: #ffffff;
+		}
+
+		.day.selected::before {
+			content: "";
+			position: absolute;
+			left: 4px;
+			top: 4px;
+			width: 4px;
+			height: 4px;
+			border-radius: 50%;
+			background: #ffffff;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="calendars">
+			<section class="calendar" aria-label="First calendar">
+				<header class="calendar__header">
+					<button class="calendar__prev" type="button" aria-label="Previous month">
+						&lt;
+					</button>
+					<span class="calendar__title">January 2026</span>
+					<button class="calendar__next" type="button" aria-label="Next month">
+						&gt;
+					</button>
+				</header>
+				<div class="calendar__days" role="grid">
+					<button class="day" type="button" aria-selected="false">1</button>
+					<button class="day" type="button" aria-selected="false">2</button>
+					<button class="day" type="button" aria-selected="false">3</button>
+					<button class="day" type="button" aria-selected="false">4</button>
+					<button class="day" type="button" aria-selected="false">5</button>
+					<button class="day" type="button" aria-selected="false">6</button>
+					<button class="day" type="button" aria-selected="false">7</button>
+					<button class="day" type="button" aria-selected="false">8</button>
+					<button class="day" type="button" aria-selected="false">9</button>
+					<button class="day" type="button" aria-selected="false">10</button>
+					<button class="day" type="button" aria-selected="false">11</button>
+					<button class="day" type="button" aria-selected="false">12</button>
+					<button class="day" type="button" aria-selected="false">13</button>
+					<button class="day" type="button" aria-selected="false">14</button>
+					<button class="day" type="button" aria-selected="false">15</button>
+					<button class="day" type="button" aria-selected="false">16</button>
+					<button class="day" type="button" aria-selected="false">17</button>
+					<button class="day" type="button" aria-selected="false">18</button>
+					<button class="day" type="button" aria-selected="false">19</button>
+					<button class="day" type="button" aria-selected="false">20</button>
+					<button class="day" type="button" aria-selected="false">21</button>
+					<button class="day" type="button" aria-selected="false">22</button>
+					<button class="day" type="button" aria-selected="false">23</button>
+					<button class="day" type="button" aria-selected="false">24</button>
+					<button class="day" type="button" aria-selected="false">25</button>
+					<button class="day" type="button" aria-selected="false">26</button>
+					<button class="day" type="button" aria-selected="false">27</button>
+					<button class="day" type="button" aria-selected="false">28</button>
+					<button class="day" type="button" aria-selected="false">29</button>
+					<button class="day" type="button" aria-selected="false">30</button>
+					<button class="day" type="button" aria-selected="false">31</button>
+				</div>
+			</section>
+			<section class="calendar" aria-label="Second calendar">
+				<header class="calendar__header">
+					<button class="calendar__prev" type="button" aria-label="Previous month">
+						&lt;
+					</button>
+					<span class="calendar__title">January 2026</span>
+					<button class="calendar__next" type="button" aria-label="Next month">
+						&gt;
+					</button>
+				</header>
+				<div class="calendar__days" role="grid">
+					<button class="day" type="button" aria-selected="false">1</button>
+					<button class="day" type="button" aria-selected="false">2</button>
+					<button class="day" type="button" aria-selected="false">3</button>
+					<button class="day" type="button" aria-selected="false">4</button>
+					<button class="day" type="button" aria-selected="false">5</button>
+					<button class="day" type="button" aria-selected="false">6</button>
+					<button class="day" type="button" aria-selected="false">7</button>
+					<button class="day" type="button" aria-selected="false">8</button>
+					<button class="day" type="button" aria-selected="false">9</button>
+					<button class="day" type="button" aria-selected="false">10</button>
+					<button class="day" type="button" aria-selected="false">11</button>
+					<button class="day" type="button" aria-selected="false">12</button>
+					<button class="day" type="button" aria-selected="false">13</button>
+					<button class="day" type="button" aria-selected="false">14</button>
+					<button class="day" type="button" aria-selected="false">15</button>
+					<button class="day" type="button" aria-selected="false">16</button>
+					<button class="day" type="button" aria-selected="false">17</button>
+					<button class="day" type="button" aria-selected="false">18</button>
+					<button class="day" type="button" aria-selected="false">19</button>
+					<button class="day" type="button" aria-selected="false">20</button>
+					<button class="day" type="button" aria-selected="false">21</button>
+					<button class="day" type="button" aria-selected="false">22</button>
+					<button class="day" type="button" aria-selected="false">23</button>
+					<button class="day" type="button" aria-selected="false">24</button>
+					<button class="day" type="button" aria-selected="false">25</button>
+					<button class="day" type="button" aria-selected="false">26</button>
+					<button class="day" type="button" aria-selected="false">27</button>
+					<button class="day" type="button" aria-selected="false">28</button>
+					<button class="day" type="button" aria-selected="false">29</button>
+					<button class="day" type="button" aria-selected="false">30</button>
+					<button class="day" type="button" aria-selected="false">31</button>
+				</div>
+			</section>
+		</div>
+		<script>
+		const monthNames = [
+			"January",
+			"February",
+			"March",
+			"April",
+			"May",
+			"June",
+			"July",
+			"August",
+			"September",
+			"October",
+			"November",
+			"December"
+		];
+		const monthLengths = [ 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 ];
+		document.querySelectorAll( ".calendar" ).forEach( ( calendar ) => {
+			const title = calendar.querySelector( ".calendar__title" );
+			const days = [ ...calendar.querySelectorAll( ".day" ) ];
+			const previous = calendar.querySelector( ".calendar__prev" );
+			const next = calendar.querySelector( ".calendar__next" );
+			let month = 0;
+			let selected = null;
+			const render = () => {
+				title.textContent = `${monthNames[month]} 2026`;
+				days.forEach( ( day, index ) => {
+					const date = index + 1;
+					day.hidden = date > monthLengths[month];
+					day.textContent = String( date );
+					const isSelected = date === selected;
+					day.classList.toggle( "selected", isSelected );
+					day.setAttribute( "aria-selected", String( isSelected ) );
+				} );
+			};
+			days.forEach( ( day, index ) => {
+				day.addEventListener( "click", () => {
+					selected = index + 1;
+					render();
+				} );
+			} );
+			previous.addEventListener( "click", () => {
+				month = ( month + 11 ) % 12;
+				selected = null;
+				render();
+			} );
+			next.addEventListener( "click", () => {
+				month = ( month + 1 ) % 12;
+				selected = null;
+				render();
+			} );
+			render();
+		} );
+		</script>
+	</body>
+</html>

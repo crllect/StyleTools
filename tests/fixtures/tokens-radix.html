@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Radix Colors fixture</title>
+		<style>
+		:root {
+			--blue-1: #fbfdff;
+			--blue-2: #f4faff;
+			--blue-3: #e6f4fe;
+			--blue-4: #d5efff;
+			--blue-5: #c2e5ff;
+			--blue-6: #acd8fc;
+			--blue-7: #8ec8f6;
+			--blue-8: #5eb1ef;
+			--blue-9: #0090ff;
+			--blue-10: #0588f0;
+			--blue-11: #0d74ce;
+			--blue-12: #113264;
+			--slate-1: #fcfcfd;
+			--slate-2: #f9f9fb;
+			--slate-11: #60646c;
+			--slate-12: #1c2024;
+			--slate-a3: #00005506;
+		}
+		.dark {
+			--blue-9: #0090ff;
+			--blue-12: #c2e6ff;
+		}
+		body {
+			margin: 0;
+			padding: 40px;
+			background: var(--slate-1);
+			color: var(--slate-12);
+			font-family: sans-serif;
+		}
+		.popover {
+			--radix-popper-anchor-width: 120px;
+			--radix-popper-transform-origin: 0 0;
+			width: var(--radix-popper-anchor-width);
+			border: 1px solid var(--slate-a3);
+		}
+		.button {
+			background: var(--blue-9);
+			color: white;
+		}
+		.button:hover {
+			background: var(--blue-10);
+		}
+		.hint {
+			color: var(--slate-11);
+		}
+		</style>
+	</head>
+	<body>
+		<div class="popover">
+			<p class="hint">Radix Colors</p>
+			<button id="primary" class="button">Continue</button>
+			<button id="secondary" class="button">Cancel</button>
+		</div>
+	</body>
+</html>

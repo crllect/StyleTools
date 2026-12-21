@@ -1,0 +1,49 @@
+name: Release
+on:
+  push:
+    branches:
+      - '**'
+      - '!cla-signatures'
+permissions:
+  contents: write
+concurrency:
+  group: latest-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - name: Restore signing key
+        env:
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$CRX_PRIVATE_KEY" ]]; then
+            echo "The CRX_PRIVATE_KEY repository secret is required." >&2
+            exit 1
+          fi
+          mkdir -p artifacts/StyleTools
+          umask 077
+          printf '%s\n' "$CRX_PRIVATE_KEY" > artifacts/StyleTools/StyleTools.pem
+      - run: bun run package
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv artifacts/StyleTools/*.crx artifacts/StyleTools.crx
+          mv artifacts/StyleTools/*.zip artifacts/StyleTools.zip
+          release_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq '.[] | select(.tag_name == "latest") | .id')
+          git push origin --force "$GITHUB_SHA:refs/tags/latest"
+          if [[ -n "$release_id" ]]; then
+            gh release upload latest artifacts/StyleTools.crx artifacts/StyleTools.zip --clobber
+            gh release edit latest --draft=false
+            gh release edit latest --latest
+          else
+            gh release create latest artifacts/StyleTools.crx artifacts/StyleTools.zip \
+              --title "Latest" --notes "Automated build from the latest push." --verify-tag --latest
+          fi

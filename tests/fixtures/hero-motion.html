@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Hero motion fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 48px;
+			background: #111114;
+		}
+
+		.hero-stage {
+			width: 320px;
+			height: 200px;
+		}
+
+		.hero {
+			box-sizing: border-box;
+			width: 320px;
+			height: 200px;
+			padding: 8px;
+			border-radius: 12px;
+			background: #1b1b1f;
+		}
+
+		.hero svg {
+			display: block;
+			width: 304px;
+			height: 184px;
+		}
+
+		.icon {
+			fill: none;
+			stroke: #dfdfd6;
+			stroke-width: 2;
+			stroke-linecap: round;
+		}
+
+		.logo {
+			fill: none;
+			stroke: #f56565;
+			stroke-width: 6;
+			stroke-linecap: round;
+		}
+		</style>
+	</head>
+	<body>
+		<div class="hero-stage" id="stage"></div>
+		<script src="hero-motion.js"></script>
+	</body>
+</html>

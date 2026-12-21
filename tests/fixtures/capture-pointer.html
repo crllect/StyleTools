@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture pointer fixture</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 120px;
+			background: #f4f4f6;
+		}
+
+		.face {
+			display: flex;
+			align-items: center;
+			gap: 48px;
+			width: 260px;
+			padding: 24px;
+			border-radius: 16px;
+			background: #ffffff;
+		}
+
+		.eye {
+			display: grid;
+			place-items: center;
+			width: 64px;
+			height: 64px;
+			border-radius: 50%;
+			background: #e9ecf5;
+		}
+
+		.pupil {
+			width: 20px;
+			height: 20px;
+			border-radius: 50%;
+			background: #1b1d23;
+		}
+
+		.arrow {
+			width: 12px;
+			height: 56px;
+			border-radius: 6px;
+			background: linear-gradient(#e2513b 50%, #1b1d23 50%);
+		}
+		</style>
+	</head>
+	<body>
+		<div class="face">
+			<div class="eye"><div class="pupil"></div></div>
+			<div class="arrow"></div>
+		</div>
+		<script>
+		const eye = document.querySelector( ".eye" );
+		const pupil = document.querySelector( ".pupil" );
+		const arrow = document.querySelector( ".arrow" );
+		const radius = 14;
+		const centerOf = ( element ) => {
+			const box = element.getBoundingClientRect();
+			return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+		};
+		window.pupilFor = ( x, y ) => {
+			const center = centerOf( eye );
+			const dx = x - center.x;
+			const dy = y - center.y;
+			const distance = Math.hypot( dx, dy ) || 1;
+			const reach = Math.min( radius, distance * 0.1 );
+			return { x: ( dx / distance ) * reach, y: ( dy / distance ) * reach };
+		};
+		window.arrowFor = ( x, y ) => {
+			const center = centerOf( arrow );
+			return ( Math.atan2( y - center.y, x - center.x ) * 180 ) / Math.PI + 90;
+		};
+		window.addEventListener( "pointermove", ( event ) => {
+			const offset = window.pupilFor( event.clientX, event.clientY );
+			pupil.style.translate = `${offset.x}px ${offset.y}px`;
+			arrow.style.rotate = `${window.arrowFor( event.clientX, event.clientY )}deg`;
+		} );
+		</script>
+	</body>
+</html>

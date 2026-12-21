@@ -1,0 +1,17 @@
+#remote {
+	color: rgb(1, 2, 3);
+}
+
+@media (prefers-color-scheme: dark) {
+	#remote {
+		color: rgb(200, 0, 0);
+		background: rgb(0, 0, 200);
+	}
+}
+
+@media (prefers-color-scheme: light) {
+	#remote {
+		color: rgb(0, 0, 160);
+		background: rgb(250, 250, 250);
+	}
+}

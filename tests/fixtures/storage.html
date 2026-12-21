@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Storage</title>
+	</head>
+	<body>
+		<h1>Storage fixture</h1>
+		<script>
+		const request = ( idbRequest ) =>
+			new Promise( ( resolve, reject ) => {
+				idbRequest.onsuccess = () => resolve( idbRequest.result );
+				idbRequest.onerror = () => reject( idbRequest.error );
+			} );
+		window.fill = async () => {
+			localStorage.setItem( "theme", "dark" );
+			sessionStorage.setItem( "draft", "hello" );
+			document.cookie = "session=abc; path=/";
+			const open = indexedDB.open( "app", 1 );
+			open.onupgradeneeded = () =>
+				open.result.createObjectStore( "items", { keyPath: "id" } );
+			const database = await request( open );
+			const store = database.transaction( "items", "readwrite" ).objectStore( "items" );
+			await request( store.put( { id: 1, title: "First" } ) );
+			await request( store.put( { id: 2, title: "Second" } ) );
+			database.close();
+			const cache = await caches.open( "v1" );
+			await cache.put( "/one.json", new Response( "1" ) );
+			await cache.put( "/two.json", new Response( "2" ) );
+			const root = await navigator.storage.getDirectory();
+			const writable = await ( await root.getFileHandle( "notes.txt", { create: true } ) )
+				.createWritable();
+			await writable.write( "remember" );
+			await writable.close();
+			await navigator.storageBuckets.open( "drafts" );
+			await navigator.serviceWorker.register( "/sw.js" );
+			await navigator.serviceWorker.ready;
+			return true;
+		};
+		window.contents = async () => ( {
+			local: localStorage.length,
+			session: sessionStorage.length,
+			cookie: document.cookie,
+			databases: ( await indexedDB.databases() ).length,
+			caches: ( await caches.keys() ).length,
+			files: await ( async () => {
+				let count = 0;
+				for await ( const _ of ( await navigator.storage.getDirectory() ).keys() ) count++;
+				return count;
+			} )(),
+			workers: ( await navigator.serviceWorker.getRegistrations() ).length,
+			buckets: ( await navigator.storageBuckets.keys() ).length
+		} );
+		</script>
+	</body>
+</html>

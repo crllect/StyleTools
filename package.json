@@ -1,0 +1,39 @@
+{
+	"name": "styletools",
+	"private": true,
+	"license": "SEE LICENSE IN LICENSE",
+	"type": "module",
+	"scripts": {
+		"build": "bun scripts/build.ts",
+		"dev": "bun scripts/dev.ts",
+		"dev:build": "bun scripts/build.ts --watch",
+		"dev:browser": "bun scripts/dev.ts",
+		"typecheck": "tsc && tsc --project tsconfig.tools.json && tsc --project tests/unit/tsconfig.json",
+		"test:unit": "bun test tests/unit",
+		"format": "dprint fmt",
+		"format:check": "dprint check",
+		"check": "bun run typecheck && bun run build && bun run format:check",
+		"test:browser": "bun run build:test && bun scripts/testBrowser.ts",
+		"build:test": "bun scripts/build.ts --test",
+		"matrix": "bun run build:test && bun scripts/siteMatrix.ts",
+		"capture:score": "bun run build:test && bun scripts/captureScore.ts",
+		"package": "bun scripts/package.ts",
+		"icons": "bun scripts/icons.ts"
+	},
+	"dependencies": {
+		"solid-js": "^1.9.18"
+	},
+	"devDependencies": {
+		"@babel/core": "^7",
+		"@babel/preset-typescript": "^7",
+		"@types/babel__core": "^7.20.5",
+		"@types/bun": "^1.4.4",
+		"@types/chrome": "^0.3.7",
+		"assemblyscript": "^0.28.20",
+		"babel-preset-solid": "^1.9.16",
+		"dprint": "^0.64.3",
+		"gsap": "3.15.1",
+		"playwright": "1.64.1",
+		"typescript": "^7.0.2"
+	}
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Inline variables</title>
+		<style>
+		:root {
+			--ink: #2b2745;
+			--red: #ec3750;
+			--paper: #fffaf0;
+		}
+
+		body {
+			margin: 0;
+			padding: 80px;
+			font-family: system-ui, sans-serif;
+			background: #9fd88a;
+		}
+
+		.title {
+			display: flex;
+			gap: 24px;
+			margin: 0;
+			padding-top: var(--arc-rise, 0px);
+			font-size: 72px;
+			line-height: 0.92;
+			color: var(--ink);
+		}
+
+		.word {
+			display: inline-flex;
+		}
+
+		.letter {
+			position: relative;
+			display: inline-block;
+			color: var(--tone);
+			-webkit-text-stroke: 0.11em var(--ink);
+			paint-order: stroke fill;
+			translate: 0 var(--arc-y, 0px);
+			rotate: var(--arc-angle, 0deg);
+		}
+		</style>
+	</head>
+	<body>
+		<h1 id="title" class="title" style="--arc-rise: 24px">
+			<span class="word" style="--tone: var(--red)"><span class="letter">A</span><span
+					class="letter"
+				>r</span><span class="letter">c</span></span>
+			<span class="word" style="--tone: var(--paper)"><span class="letter">T</span><span
+					class="letter"
+				>o</span><span class="letter">p</span></span>
+		</h1>
+		<script>
+		const letters = [ ...document.querySelectorAll( ".letter" ) ];
+		letters.forEach( ( letter, index ) => {
+			const angle = ( index - ( letters.length - 1 ) / 2 ) * 0.12;
+			letter.style.setProperty(
+				"--arc-y",
+				`${( 300 * ( 1 - Math.cos( angle ) ) - 24 ).toFixed( 2 )}px`
+			);
+			letter.style.setProperty(
+				"--arc-angle",
+				`${( angle * 180 / Math.PI ).toFixed( 2 )}deg`
+			);
+		} );
+		</script>
+	</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Recorded frame</title>
+		<style>
+		body {
+			margin: 0;
+			font: 16px sans-serif;
+		}
+
+		#pulse {
+			position: absolute;
+			left: 20px;
+			top: 20px;
+			width: 40px;
+			height: 40px;
+			background: #99ccff;
+			animation: framePulse 2s linear infinite;
+		}
+
+		#scroller {
+			position: absolute;
+			left: 120px;
+			top: 20px;
+			width: 150px;
+			height: 100px;
+			overflow: auto;
+		}
+
+		#scroller-content {
+			height: 2000px;
+		}
+
+		#counter {
+			position: absolute;
+			left: 20px;
+			top: 140px;
+		}
+
+		@keyframes framePulse {
+			from {
+				opacity: 1;
+			}
+
+			to {
+				opacity: 0.2;
+			}
+		}
+		</style>
+	</head>
+	<body>
+		<div id="pulse"></div>
+		<div id="scroller">
+			<div id="scroller-content"></div>
+		</div>
+		<p id="counter">0</p>
+		<script src="recording-frame.js"></script>
+	</body>
+</html>

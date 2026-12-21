@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Resets</title>
+		<style>
+		ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: inherit;
+		}
+
+		body {
+			margin: 0;
+			padding: 40px;
+			font-family: system-ui, sans-serif;
+			background: #fff;
+		}
+
+		.card {
+			width: 320px;
+			padding: 20px;
+			border: 2px solid #000;
+			background: #f6c9e0;
+		}
+
+		.games {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 8px;
+			margin-top: 12px;
+		}
+
+		.games a {
+			display: block;
+			height: 48px;
+			border: 2px solid #000;
+			background: #fff;
+		}
+
+		.cta {
+			display: block;
+			margin-top: 12px;
+			padding: 8px;
+			text-align: center;
+			color: #fff;
+			background: #111;
+		}
+		</style>
+	</head>
+	<body>
+		<section id="card" class="card">
+			<strong>The arcade</strong>
+			<ul class="games">
+				<li><a href="#one">One</a></li>
+				<li><a href="#two">Two</a></li>
+				<li><a href="#three">Three</a></li>
+				<li><a href="#four">Four</a></li>
+			</ul>
+			<a class="cta" href="#open">Open the arcade</a>
+		</section>
+	</body>
+</html>

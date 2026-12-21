@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>Capture states</title>
+		<style>
+		body {
+			margin: 0;
+			padding: 40px;
+			font: 16px/1.5 system-ui, sans-serif;
+			background: #fff;
+		}
+		section {
+			display: flex;
+			gap: 24px;
+			align-items: flex-start;
+			margin-bottom: 32px;
+		}
+		.cascade {
+			padding: 8px 12px;
+			border: 0;
+			color: rgb(17, 24, 39);
+			background: rgb(229, 231, 235);
+		}
+		.cascade:hover {
+			color: rgb(220, 38, 38);
+			background: rgb(254, 243, 199);
+		}
+		.cascade.later {
+			color: rgb(37, 99, 235);
+		}
+		@layer base {
+			.layered {
+				padding: 8px 12px;
+				border: 0;
+				color: rgb(17, 24, 39);
+				background: rgb(229, 231, 235);
+			}
+			.layered:hover {
+				color: rgb(220, 38, 38);
+				background: rgb(254, 243, 199);
+			}
+			.layered.later {
+				color: rgb(37, 99, 235);
+			}
+		}
+		.card {
+			width: 200px;
+			padding: 16px;
+			color: rgb(255, 255, 255);
+			background: rgb(30, 41, 59);
+			opacity: 0.9;
+		}
+		.card:hover {
+			opacity: 1;
+		}
+		.card .label {
+			margin: 0;
+			color: rgb(136, 136, 136);
+		}
+		.card:hover .label {
+			color: rgb(255, 255, 255);
+		}
+		.card::before {
+			content: "";
+			display: block;
+			height: 4px;
+			background: rgb(244, 63, 94);
+			opacity: 0;
+		}
+		.card:hover::before {
+			opacity: 1;
+		}
+		.card::after {
+			content: "new";
+			font-size: 12px;
+		}
+		.card:hover::after {
+			content: none;
+		}
+		.progress {
+			width: 200px;
+			height: 8px;
+			padding: 4px;
+			background: rgb(226, 232, 240);
+		}
+		.progress .fill {
+			width: 30%;
+			height: 100%;
+			background: rgb(34, 197, 94);
+		}
+		.progress:hover .fill {
+			width: 100%;
+		}
+		.mover {
+			padding: 8px 12px;
+			border: 0;
+			background: rgb(229, 231, 235);
+		}
+		.mover .icon {
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			margin-left: 0;
+			background: rgb(17, 24, 39);
+		}
+		.mover:hover .icon {
+			margin-left: 8px;
+		}
+		.pair {
+			padding: 8px 12px;
+			border: 0;
+			background: rgb(229, 231, 235);
+		}
+		.pair .part {
+			display: inline-block;
+			padding: 2px;
+		}
+		.pair:hover .part:nth-child(2) {
+			transform: translateX(4px);
+		}
+		.tipped {
+			position: relative;
+			padding: 8px 12px;
+			border: 0;
+			background: rgb(229, 231, 235);
+		}
+		.tipped .tip {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			padding: 4px 8px;
+			border-radius: 4px;
+			white-space: nowrap;
+			color: rgb(255, 255, 255);
+			background: rgb(17, 24, 39);
+		}
+		.tipped .tip b {
+			color: rgb(250, 204, 21);
+		}
+		.tipped:hover .tip {
+			display: block;
+		}
+		.neg {
+			padding: 8px 12px;
+			border: 0;
+			color: rgb(17, 24, 39);
+			background: rgb(229, 231, 235);
+		}
+		.neg:not(:hover) {
+			color: rgb(1, 2, 3);
+		}
+		.hinted {
+			position: relative;
+			padding: 8px 12px;
+			border: 0;
+			background: rgb(229, 231, 235);
+		}
+		.hinted .hint {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			padding: 4px 8px;
+			white-space: nowrap;
+			color: rgb(255, 255, 255);
+			background: rgb(37, 99, 235);
+		}
+		.hinted:hover .hint {
+			display: block;
+			background: rgb(220, 38, 38);
+		}
+		.hinted .more {
+			display: none;
+			font-style: normal;
+			color: rgb(250, 204, 21);
+		}
+		.hinted:hover .more {
+			display: inline;
+		}
+		.toolbar {
+			display: flex;
+			gap: 8px;
+			align-items: center;
+			padding: 8px;
+			background: rgb(241, 245, 249);
+		}
+		.toolbar .dot {
+			padding: 4px 8px;
+			border: 0;
+			color: rgb(34, 197, 94);
+			background: rgb(255, 255, 255);
+		}
+		.toolbar .dot::before {
+			content: "";
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			margin-right: 4px;
+			background: currentColor;
+		}
+		.toolbar .dot:disabled {
+			color: rgb(148, 163, 184);
+		}
+		.unringed {
+			outline: none;
+		}
+		.ringed {
+			outline: none;
+		}
+		.ringed:focus-visible {
+			outline: 2px solid rgb(220, 38, 38);
+		}
+		.chip {
+			display: inline-flex;
+			gap: 4px;
+			align-items: center;
+			padding: 4px 8px;
+			border: 0;
+			color: rgb(17, 24, 39);
+			background: rgb(229, 231, 235);
+		}
+		.chip-red .chip-icon {
+			color: rgb(220, 38, 38);
+		}
+		.chip-bold .chip-label {
+			font-weight: 700;
+		}
+		.row {
+			display: flex;
+			gap: 8px;
+			align-items: center;
+			padding: 8px;
+			background: rgb(241, 245, 249);
+		}
+		.row button {
+			padding: 4px 8px;
+			border: 0;
+			color: rgb(255, 255, 255);
+			background: rgb(37, 99, 235);
+		}
+		.row button:disabled {
+			opacity: 0.4;
+		}
+		.quote {
+			width: 320px;
+			padding: 24px;
+			background: rgb(241, 245, 249);
+		}
+		.quote p {
+			margin: 0;
+		}
+		</style>
+	</head>
+	<body>
+		<section>
+			<button class="cascade later" id="cascade">Cascade</button>
+			<button class="layered later" id="layered">Layered</button>
+			<x-chip id="hosted">Hosted</x-chip>
+		</section>
+		<section>
+			<div class="card" id="card"><p class="label">Label</p></div>
+			<div class="progress" id="progress"><div class="fill"></div></div>
+			<button class="mover" id="mover">Next<span class="icon"></span></button>
+		</section>
+		<section>
+			<button class="pair" id="pair">
+				<span class="part">A</span><span class="part">B</span>
+			</button>
+			<button class="tipped" id="tipped">Help<span class="tip"><b>Tip</b> text</span></button>
+			<button class="neg" id="neg">Negated</button>
+			<button class="hinted" id="hinted">
+				Hint<span class="hint">Shown <i class="more">more</i></span>
+			</button>
+		</section>
+		<section>
+			<button id="plain">Plain</button>
+			<button class="unringed" id="unringed">Unringed</button>
+			<button class="ringed" id="ringed">Ringed</button>
+			<div class="toolbar" id="toolbar">
+				<b>Sync</b><button class="dot" disabled>Off</button>
+			</div>
+		</section>
+		<section>
+			<button class="chip" id="chip">
+				<svg class="chip-icon" width="12" height="12" viewBox="0 0 12 12">
+					<circle cx="6" cy="6" r="5" fill="currentColor" />
+				</svg><span class="chip-label">One</span>
+			</button>
+			<button class="chip chip-red">
+				<svg class="chip-icon" width="12" height="12" viewBox="0 0 12 12">
+					<circle cx="6" cy="6" r="5" fill="currentColor" />
+				</svg><span class="chip-label">Two</span>
+			</button>
+			<button class="chip chip-bold">
+				<svg class="chip-icon" width="12" height="12" viewBox="0 0 12 12">
+					<circle cx="6" cy="6" r="5" fill="currentColor" />
+				</svg><span class="chip-label">Three</span>
+			</button>
+		</section>
+		<section>
+			<div class="row" id="row"><span>Alpha</span><button disabled>Remove</button></div>
+			<div class="row"><span>Beta</span><button disabled>Remove</button></div>
+		</section>
+		<section>
+			<div class="quote" id="quote">
+				<p class="words">
+					<span>Every</span> <span>word</span> <span>keeps</span> <span>moving</span>
+				</p>
+			</div>
+		</section>
+		<script>
+		customElements.define(
+			"x-chip",
+			class extends HTMLElement {
+				constructor () {
+					super();
+					this.attachShadow( { mode: "open" } ).innerHTML =
+						"<style>:host { display: inline-block; padding: 8px 12px; color: rgb(17, 24, 39); background: rgb(229, 231, 235); } :host(:hover) { color: rgb(220, 38, 38); background: rgb(254, 243, 199); }</style><slot></slot>";
+				}
+			}
+		);
+		const words = document.querySelector( ".words" );
+		setInterval( () => {
+			words.replaceChildren(
+				...[ ...words.children ].flatMap( ( word, index ) => {
+					const next = document.createElement( "span" );
+					next.textContent = word.textContent;
+					return index === 0 ? [ next ] : [ " ", next ];
+				} )
+			);
+		}, 100 );
+		</script>
+	</body>
+</html>
