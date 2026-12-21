@@ -1,0 +1,28 @@
+{
+  "signedContributors": [
+    {
+      "name": "sylvieisnton",
+      "id": 193290223,
+      "comment_id": 7752148805,
+      "created_at": "2026-12-15T22:36:43Z",
+      "repoId": 1478765546,
+      "pullRequestNo": 1
+    },
+    {
+      "name": "sylvieisnton",
+      "id": 193290223,
+      "comment_id": 7757505062,
+      "created_at": "2026-12-16T02:55:36Z",
+      "repoId": 1478765546,
+      "pullRequestNo": 1
+    },
+    {
+      "name": "sylvieisnton",
+      "id": 193290223,
+      "comment_id": 7759100006,
+      "created_at": "2026-12-16T04:21:00Z",
+      "repoId": 1478765546,
+      "pullRequestNo": 1
+    }
+  ]
+}
